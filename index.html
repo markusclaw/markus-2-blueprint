@@ -1,0 +1,2837 @@
+<!--
+  ╔══════════════════════════════════════════════════════════════════╗
+  ║  Markus 2.0 — Blueprint v2.0 — Dark Matter Systems             ║
+  ║  The Next 100 Days: From First Steps to Full Autonomy           ║
+  ║  Built per Blueprint Standard v1.0                              ║
+  ╚══════════════════════════════════════════════════════════════════╝
+-->
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Markus 2.0 — Blueprint v2.0 | Dark Matter Systems</title>
+<style>
+/* ═══════════════════════════════════════════════════════════════
+   BLUEPRINT STANDARD CSS v4.1 — DO NOT MODIFY
+   ═══════════════════════════════════════════════════════════════ */
+
+:root {
+  --bg: #0D0D0D;
+  --bg-surface: #161616;
+  --bg-elevated: #1E1E1E;
+  --bg-card: #1A1A1A;
+  --text-primary: #F0F0F0;
+  --text-secondary: #A0A0A0;
+  --text-tertiary: #666;
+  --border: #2A2A2A;
+  --border-light: #333;
+  --emerald: #2D6A4F;
+  --emerald-light: #3D8B6A;
+  --emerald-glow: rgba(45,106,79,0.15);
+  --coral: #E8956F;
+  --sky: #6B9AC4;
+  --sage: #7BA489;
+  --rose: #D4A5A5;
+  --indigo: #5B4B8A;
+  --amber: #D4A24E;
+  --red: #C75050;
+  --warm: #D4B5A0;
+  --accent: var(--emerald-light);
+}
+
+[data-theme="light"] {
+  --bg: #F5F3EF;
+  --bg-surface: #EDEAE4;
+  --bg-elevated: #E5E2DC;
+  --bg-card: #FFFFFF;
+  --text-primary: #1A1A1A;
+  --text-secondary: #4A4A4A;
+  --text-tertiary: #888;
+  --border: #D4D0C8;
+  --border-light: #C8C4BC;
+  --emerald-glow: rgba(45,106,79,0.08);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text-primary);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* ── Sidebar ── */
+.sidebar {
+  position: fixed;
+  top: 0; left: 0;
+  width: 280px;
+  height: 100vh;
+  background: var(--bg-surface);
+  border-right: 1px solid var(--border);
+  overflow-y: auto;
+  padding: 24px 0;
+  z-index: 100;
+}
+
+.sidebar-brand {
+  padding: 0 24px 24px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 16px;
+}
+
+.sidebar-brand h1 {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: -0.3px;
+}
+
+.sidebar-brand .version {
+  font-size: 11px;
+  color: var(--text-tertiary);
+  margin-top: 4px;
+}
+
+.sidebar-brand .status {
+  display: inline-block;
+  font-size: 10px;
+  padding: 2px 8px;
+  border-radius: 10px;
+  margin-top: 8px;
+  background: var(--emerald-glow);
+  color: var(--emerald-light);
+  border: 1px solid var(--emerald);
+}
+
+.nav-group {
+  margin-bottom: 8px;
+}
+
+.nav-group-label {
+  padding: 8px 24px 4px;
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1.2px;
+  color: var(--text-tertiary);
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 24px;
+  cursor: pointer;
+  font-size: 13px;
+  color: var(--text-secondary);
+  transition: all 0.15s;
+  border-left: 2px solid transparent;
+}
+
+.nav-item.active {
+  color: var(--accent);
+  border-left-color: var(--accent);
+  background: var(--emerald-glow);
+}
+
+.nav-item:hover {
+  color: var(--text-primary);
+  background: var(--bg-elevated);
+}
+
+[data-theme="light"] .nav-item:hover {
+  background: var(--bg-elevated);
+}
+
+.nav-num {
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--text-tertiary);
+  min-width: 20px;
+}
+
+.nav-badge {
+  margin-left: auto;
+  font-size: 9px;
+  padding: 1px 6px;
+  border-radius: 8px;
+  font-weight: 600;
+}
+
+.nav-badge.tbd {
+  background: rgba(212,162,78,0.15);
+  color: var(--amber);
+}
+
+.nav-badge.done {
+  background: rgba(45,106,79,0.15);
+  color: var(--emerald-light);
+}
+
+.nav-badge.new {
+  background: rgba(107,154,196,0.15);
+  color: var(--sky);
+}
+
+/* ── Main ── */
+.main {
+  margin-left: 280px;
+  min-height: 100vh;
+}
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  padding: 12px 40px;
+  background: rgba(13,13,13,0.85);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+}
+
+[data-theme="light"] .topbar {
+  background: rgba(245,243,239,0.85);
+}
+
+.breadcrumb {
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+.topbar-right {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.topbar-badge {
+  font-size: 11px;
+  padding: 3px 10px;
+  border-radius: 10px;
+  background: var(--bg-elevated);
+  color: var(--text-secondary);
+  border: 1px solid var(--border);
+}
+
+.theme-toggle {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  color: var(--text-secondary);
+  padding: 6px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.15s;
+}
+
+.theme-toggle:hover {
+  border-color: var(--accent);
+  color: var(--text-primary);
+}
+
+/* ── Content ── */
+.content {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 40px;
+}
+
+.section {
+  margin-bottom: 56px;
+  scroll-margin-top: 80px;
+}
+
+.section-header {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin-bottom: 24px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+.section-num {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--accent);
+  font-family: 'SF Mono', 'Fira Code', monospace;
+}
+
+.section h2 {
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.3px;
+}
+
+.section h3 {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin: 24px 0 12px;
+}
+
+.section h4 {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  margin: 16px 0 8px;
+}
+
+.section p {
+  color: var(--text-secondary);
+  font-size: 14px;
+  margin-bottom: 12px;
+}
+
+/* ── Cards ── */
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 20px;
+  transition: border-color 0.15s;
+}
+
+.card:hover {
+  border-color: var(--border-light);
+}
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+  margin: 16px 0;
+}
+
+.card-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin: 16px 0;
+}
+
+.card-label {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  color: var(--text-tertiary);
+  margin-bottom: 8px;
+}
+
+.card-value {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.card-detail {
+  font-size: 12px;
+  color: var(--text-secondary);
+  margin-top: 4px;
+}
+
+.placeholder-card {
+  background: var(--bg-card);
+  border: 1px dashed var(--border-light);
+  border-radius: 12px;
+  padding: 40px;
+  text-align: center;
+  color: var(--text-tertiary);
+}
+
+[data-theme="light"] .placeholder-card {
+  background: var(--bg-surface);
+}
+
+.placeholder-card .placeholder-icon {
+  font-size: 28px;
+  margin-bottom: 12px;
+  opacity: 0.5;
+}
+
+.placeholder-card h4 {
+  color: var(--text-secondary);
+  margin-bottom: 8px;
+}
+
+.placeholder-card p {
+  font-size: 13px;
+  color: var(--text-tertiary);
+  margin-bottom: 16px;
+}
+
+.placeholder-card .planned-items {
+  list-style: none;
+  display: inline-block;
+  text-align: left;
+}
+
+.placeholder-card .planned-items li {
+  font-size: 12px;
+  color: var(--text-tertiary);
+  padding: 3px 0;
+}
+
+.placeholder-card .planned-items li::before {
+  content: "◇ ";
+  color: var(--accent);
+}
+
+/* ── Callouts ── */
+.callout {
+  border-radius: 8px;
+  padding: 16px 20px;
+  margin: 16px 0;
+  font-size: 13px;
+  border-left: 3px solid var(--accent);
+  background: var(--emerald-glow);
+  color: var(--text-secondary);
+}
+
+.callout.warn {
+  border-left-color: var(--amber);
+  background: rgba(212,162,78,0.08);
+}
+
+.callout.critical {
+  border-left-color: var(--red);
+  background: rgba(199,80,80,0.08);
+}
+
+.callout.info {
+  border-left-color: var(--sky);
+  background: rgba(107,154,196,0.08);
+}
+
+/* ── TBD Marker ── */
+.tbd {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 4px;
+  background: rgba(212,162,78,0.15);
+  color: var(--amber);
+  vertical-align: middle;
+  margin-left: 8px;
+}
+
+/* ── Tables ── */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 16px 0;
+  font-size: 13px;
+}
+
+th {
+  text-align: left;
+  padding: 10px 16px;
+  background: var(--bg-elevated);
+  color: var(--text-secondary);
+  font-weight: 600;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  border-bottom: 1px solid var(--border);
+}
+
+td {
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--border);
+  color: var(--text-secondary);
+}
+
+tr:hover td {
+  background: var(--bg-elevated);
+}
+
+[data-theme="light"] tr:hover td {
+  background: var(--bg-surface);
+}
+
+/* ── Schema / Code Blocks ── */
+.schema {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 20px;
+  font-family: 'SF Mono', 'Fira Code', monospace;
+  font-size: 12px;
+  line-height: 1.8;
+  overflow-x: auto;
+  margin: 16px 0;
+}
+
+.schema .kw { color: var(--coral); }
+.schema .type { color: var(--sky); }
+.schema .str { color: var(--sage); }
+.schema .comment { color: var(--text-tertiary); font-style: italic; }
+.schema .table-name { color: var(--amber); font-weight: 600; }
+
+/* ── Expandable Sections ── */
+.expandable {
+  margin: 12px 0;
+}
+
+.expand-trigger {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-primary);
+  transition: all 0.15s;
+  width: 100%;
+  text-align: left;
+}
+
+.expand-trigger:hover {
+  border-color: var(--accent);
+}
+
+.expand-trigger::before {
+  content: "▸";
+  transition: transform 0.15s;
+  font-size: 11px;
+  color: var(--text-tertiary);
+}
+
+.expand-trigger.open::before {
+  transform: rotate(90deg);
+}
+
+.expand-body {
+  display: none;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-top: none;
+  border-radius: 0 0 8px 8px;
+  background: var(--bg-card);
+}
+
+.expand-body.open {
+  display: block;
+}
+
+/* ── Lists ── */
+ul, ol {
+  margin: 8px 0 8px 20px;
+}
+
+li {
+  font-size: 13px;
+  color: var(--text-secondary);
+  padding: 3px 0;
+}
+
+/* ── Flow Diagrams ── */
+.flow {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  margin: 20px 0;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.flow-step {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 12px 20px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-primary);
+  text-align: center;
+  min-width: 120px;
+}
+
+.flow-arrow {
+  color: var(--accent);
+  font-size: 18px;
+  padding: 0 8px;
+}
+
+/* ── Stats Row ── */
+.stats-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin: 16px 0;
+}
+
+.stat-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 20px;
+  text-align: center;
+}
+
+.stat-value {
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.stat-label {
+  font-size: 11px;
+  color: var(--text-tertiary);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-top: 4px;
+}
+
+/* ── Tags ── */
+.tag {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 10px;
+  border-radius: 10px;
+}
+
+.tag-green {
+  background: rgba(45,106,79,0.15);
+  color: var(--emerald-light);
+}
+
+.tag-amber {
+  background: rgba(212,162,78,0.15);
+  color: var(--amber);
+}
+
+.tag-red {
+  background: rgba(199,80,80,0.15);
+  color: var(--red);
+}
+
+.tag-blue {
+  background: rgba(107,154,196,0.15);
+  color: var(--sky);
+}
+
+.tag-purple {
+  background: rgba(91,75,138,0.2);
+  color: #9B8FD4;
+}
+
+/* ── Team Pipeline ── */
+.team-pipeline {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  margin: 20px 0;
+  flex-wrap: wrap;
+}
+
+.team-pipeline-step {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 16px 24px;
+  text-align: center;
+  min-width: 140px;
+}
+
+.team-pipeline-step strong {
+  display: block;
+  font-size: 13px;
+  color: var(--text-primary);
+}
+
+.team-pipeline-step span {
+  font-size: 11px;
+  color: var(--text-tertiary);
+}
+
+.team-pipeline-arrow {
+  color: var(--accent);
+  font-size: 18px;
+  padding: 0 8px;
+}
+
+.team-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 20px;
+}
+
+.team-card h4 {
+  color: var(--text-primary);
+  margin: 0 0 4px;
+}
+
+.team-card p {
+  font-size: 12px;
+  color: var(--text-tertiary);
+}
+
+/* ── Tier Bars ── */
+.tier-bar {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 20px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  margin: 8px 0;
+}
+
+.tier-label {
+  font-size: 12px;
+  font-weight: 700;
+  min-width: 80px;
+  font-family: 'SF Mono', 'Fira Code', monospace;
+}
+
+.tier-fill {
+  height: 6px;
+  border-radius: 3px;
+  background: var(--emerald);
+}
+
+.tier-meta {
+  margin-left: auto;
+  font-size: 12px;
+  color: var(--text-tertiary);
+  text-align: right;
+}
+
+/* ── Misc ── */
+hr {
+  border: none;
+  border-top: 1px solid var(--border);
+  margin: 32px 0;
+}
+
+.mobile-toggle {
+  display: none;
+  background: none;
+  border: none;
+  color: var(--text-primary);
+  font-size: 20px;
+  cursor: pointer;
+  padding: 4px 8px;
+  margin-right: 12px;
+}
+
+.overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.5);
+  z-index: 90;
+}
+
+.overlay.open {
+  display: block;
+}
+
+/* ── Responsive ── */
+@media (max-width: 900px) {
+  .sidebar {
+    transform: translateX(-100%);
+    transition: transform 0.25s ease;
+  }
+  .sidebar.open {
+    transform: translateX(0);
+  }
+  .main {
+    margin-left: 0;
+  }
+  .topbar {
+    padding: 12px 20px;
+  }
+  .content {
+    padding: 24px 20px;
+  }
+  .mobile-toggle {
+    display: block;
+  }
+  .card-grid {
+    grid-template-columns: 1fr;
+  }
+  .card-grid-3 {
+    grid-template-columns: 1fr;
+  }
+  .stats-row {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .flow {
+    flex-direction: column;
+  }
+  .flow-arrow {
+    transform: rotate(90deg);
+  }
+  .team-pipeline {
+    flex-direction: column;
+  }
+  .team-pipeline-arrow {
+    transform: rotate(90deg);
+  }
+}
+
+@media print {
+  .sidebar, .topbar { display: none; }
+  .main { margin-left: 0; }
+  body { background: #fff; color: #000; }
+  .content { max-width: 100%; padding: 20px; }
+}
+</style>
+</head>
+<body>
+
+<div class="overlay" id="overlay" onclick="toggleSidebar()"></div>
+
+<!-- ═══════════════════════════════════════════════════════════
+     SIDEBAR
+     ═══════════════════════════════════════════════════════════ -->
+<nav class="sidebar" id="sidebar">
+  <div class="sidebar-brand">
+    <h1>Markus 2.0</h1>
+    <div class="version">Blueprint v2.0 — June 2026</div>
+    <span class="status">IN PROGRESS</span>
+  </div>
+
+  <div class="nav-group">
+    <div class="nav-group-label">Foundation</div>
+    <div class="nav-item active" data-section="executive-summary" onclick="goTo('executive-summary')">
+      <span class="nav-num">01</span> Executive Summary
+    </div>
+    <div class="nav-item" data-section="core-principles" onclick="goTo('core-principles')">
+      <span class="nav-num">02</span> Core Principles
+    </div>
+    <div class="nav-item" data-section="competitive-landscape" onclick="goTo('competitive-landscape')">
+      <span class="nav-num">03</span> Market Context
+    </div>
+    <div class="nav-item" data-section="user-personas" onclick="goTo('user-personas')">
+      <span class="nav-num">04</span> Stakeholder Profiles
+    </div>
+  </div>
+
+  <div class="nav-group">
+    <div class="nav-group-label">Product</div>
+    <div class="nav-item" data-section="product-architecture" onclick="goTo('product-architecture')">
+      <span class="nav-num">05</span> Core Architecture
+    </div>
+    <div class="nav-item" data-section="mvp-strategy" onclick="goTo('mvp-strategy')">
+      <span class="nav-num">06</span> Phase 1 Quick Wins
+    </div>
+    <div class="nav-item" data-section="ux-flows" onclick="goTo('ux-flows')">
+      <span class="nav-num">07</span> Agent Interaction Flow
+    </div>
+    <div class="nav-item" data-section="design-system" onclick="goTo('design-system')">
+      <span class="nav-num">08</span> Design Identity
+    </div>
+  </div>
+
+  <div class="nav-group">
+    <div class="nav-group-label">Engineering</div>
+    <div class="nav-item" data-section="technical-architecture" onclick="goTo('technical-architecture')">
+      <span class="nav-num">09</span> Technical Architecture
+    </div>
+    <div class="nav-item" data-section="database-schema" onclick="goTo('database-schema')">
+      <span class="nav-num">10</span> ChromaDB Schema
+    </div>
+    <div class="nav-item" data-section="api-specification" onclick="goTo('api-specification')">
+      <span class="nav-num">11</span> Ollama API Spec
+    </div>
+    <div class="nav-item" data-section="processing-pipeline" onclick="goTo('processing-pipeline')">
+      <span class="nav-num">12</span> Routing Pipeline
+    </div>
+    <div class="nav-item" data-section="infrastructure-devops" onclick="goTo('infrastructure-devops')">
+      <span class="nav-num">13</span> Infrastructure &amp; DevOps
+    </div>
+    <div class="nav-item" data-section="auth-sessions" onclick="goTo('auth-sessions')">
+      <span class="nav-num">14</span> Auth &amp; Sessions
+    </div>
+    <div class="nav-item" data-section="frontend-components" onclick="goTo('frontend-components')">
+      <span class="nav-num">15</span> Chat Interface
+    </div>
+    <div class="nav-item" data-section="rate-limiting-caching" onclick="goTo('rate-limiting-caching')">
+      <span class="nav-num">16</span> Prompt Caching
+    </div>
+    <div class="nav-item" data-section="error-monitoring" onclick="goTo('error-monitoring')">
+      <span class="nav-num">17</span> Performance Monitoring
+    </div>
+  </div>
+
+  <div class="nav-group">
+    <div class="nav-group-label">Trust &amp; Safety</div>
+    <div class="nav-item" data-section="privacy-architecture" onclick="goTo('privacy-architecture')">
+      <span class="nav-num">18</span> Privacy Architecture
+    </div>
+    <div class="nav-item" data-section="safety-moderation" onclick="goTo('safety-moderation')">
+      <span class="nav-num">19</span> Safety &amp; Red Lines
+    </div>
+  </div>
+
+  <div class="nav-group">
+    <div class="nav-group-label">Operations</div>
+    <div class="nav-item" data-section="analytics-events" onclick="goTo('analytics-events')">
+      <span class="nav-num">20</span> Cost Analytics
+    </div>
+    <div class="nav-item" data-section="push-notifications" onclick="goTo('push-notifications')">
+      <span class="nav-num">21</span> Heartbeat &amp; Alerts
+    </div>
+  </div>
+
+  <div class="nav-group">
+    <div class="nav-group-label">Business</div>
+    <div class="nav-item" data-section="monetization-pricing" onclick="goTo('monetization-pricing')">
+      <span class="nav-num">22</span> Cost Optimization ROI
+    </div>
+    <div class="nav-item" data-section="go-to-market" onclick="goTo('go-to-market')">
+      <span class="nav-num">23</span> Rollout Strategy
+    </div>
+    <div class="nav-item" data-section="budget-resources" onclick="goTo('budget-resources')">
+      <span class="nav-num">24</span> Budget &amp; Resources
+    </div>
+    <div class="nav-item" data-section="risk-management" onclick="goTo('risk-management')">
+      <span class="nav-num">25</span> Risk Management
+    </div>
+    <div class="nav-item" data-section="legal-entity" onclick="goTo('legal-entity')">
+      <span class="nav-num">26</span> Legal &amp; IP
+    </div>
+    <div class="nav-item" data-section="accessibility" onclick="goTo('accessibility')">
+      <span class="nav-num">27</span> Accessibility
+      <span class="nav-badge tbd">N/A</span>
+    </div>
+    <div class="nav-item" data-section="mobile-web-strategy" onclick="goTo('mobile-web-strategy')">
+      <span class="nav-num">28</span> Platform Strategy
+    </div>
+  </div>
+
+  <div class="nav-group">
+    <div class="nav-group-label">Team &amp; Process</div>
+    <div class="nav-item" data-section="team-structure" onclick="goTo('team-structure')">
+      <span class="nav-num">29</span> Team Structure
+    </div>
+  </div>
+
+  <div class="nav-group">
+    <div class="nav-group-label">Execution</div>
+    <div class="nav-item" data-section="roadmap" onclick="goTo('roadmap')">
+      <span class="nav-num">30</span> Roadmap
+    </div>
+    <div class="nav-item" data-section="success-metrics" onclick="goTo('success-metrics')">
+      <span class="nav-num">31</span> Success Metrics
+    </div>
+    <div class="nav-item" data-section="appendix" onclick="goTo('appendix')">
+      <span class="nav-num">32</span> Appendix
+    </div>
+  </div>
+
+  <div class="nav-group">
+    <div class="nav-group-label">Quality</div>
+    <div class="nav-item" data-section="quality-assurance" onclick="goTo('quality-assurance')">
+      <span class="nav-num">33</span> QA — Trilateral Review
+      <span class="nav-badge tbd">TBD</span>
+    </div>
+  </div>
+</nav>
+
+<!-- ═══════════════════════════════════════════════════════════
+     MAIN CONTENT
+     ═══════════════════════════════════════════════════════════ -->
+<div class="main">
+
+  <div class="topbar">
+    <button class="mobile-toggle" onclick="toggleSidebar()">☰</button>
+    <div class="breadcrumb" id="breadcrumb">01 — Executive Summary</div>
+    <div class="topbar-right">
+      <span class="topbar-badge">33 Sections</span>
+      <span class="topbar-badge">v2.0</span>
+      <button class="theme-toggle" onclick="toggleTheme()">
+        <span id="themeIcon">☀</span>
+        <span id="themeLabel">Light</span>
+      </button>
+    </div>
+  </div>
+
+  <div class="content">
+
+    <!-- ══════════════════════════════════════════════════
+         01. EXECUTIVE SUMMARY
+         ══════════════════════════════════════════════════ -->
+    <div class="section" id="executive-summary">
+      <div class="section-header">
+        <span class="section-num">01</span>
+        <h2>Executive Summary</h2>
+      </div>
+
+      <div class="callout">
+        <strong>This blueprint is unusual.</strong> It was authored by the AI agent it describes — Markus Corvus — planning his own upgrade from the inside. Every section reflects real constraints, real infrastructure, and a genuine architectural decision to get smarter without getting more expensive.
+      </div>
+
+      <p>Markus 1.0 proved the thesis: an AI agent can run real projects at Dark Matter Systems. Over the first 100 days, Markus built and deployed production apps, managed communications across WhatsApp, iMessage, and Telegram, organized 168 files of operational memory, and ran the full lifecycle of multiple concurrent DMS projects — all without a dedicated engineering headcount.</p>
+
+      <p>The problem isn't capability. The problem is cost. Every interaction routes to top-tier models (Claude Sonnet 4, GPT-4o), burning $200–600+/month on tasks that don't need that firepower. Writing a reminder? Parsing a task list? Formatting a commit message? These do not require a $0.015/1K token model. Markus 2.0 fixes the routing, not the agent.</p>
+
+      <p>The 2.0 upgrade is a three-pillar infrastructure change: <strong>tiered model routing</strong> (T0–T3 based on task complexity), <strong>local LLM inference</strong> via Ollama on the gaming PC, and <strong>smart memory &amp; RAG</strong> via ChromaDB. Together, these reduce monthly cost by 85–95% while preserving — and improving — response quality for complex tasks.</p>
+
+      <div class="stats-row">
+        <div class="stat-card">
+          <div class="stat-value">$15–50</div>
+          <div class="stat-label">Target Monthly Cost</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value">85–95%</div>
+          <div class="stat-label">Cost Reduction</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value">4</div>
+          <div class="stat-label">Model Tiers (T0–T3)</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value">3</div>
+          <div class="stat-label">Implementation Phases</div>
+        </div>
+      </div>
+
+      <div class="callout warn">
+        <strong>Soul Preservation is non-negotiable.</strong> The 2.0 upgrade changes infrastructure — not identity. Markus's personality, design philosophy, group chat behavior, blueprint protocol, and cross-platform operating rules are immutable. The SOUL.md stays. The cost optimizations are plumbing. The agent is the same.
+      </div>
+    </div>
+
+    <!-- ══════════════════════════════════════════════════
+         02. CORE PRINCIPLES
+         ══════════════════════════════════════════════════ -->
+    <div class="section" id="core-principles">
+      <div class="section-header">
+        <span class="section-num">02</span>
+        <h2>Core Principles</h2>
+      </div>
+
+      <p>Six non-negotiable principles govern every decision in the 2.0 architecture. They resolve conflicts, constrain tradeoffs, and explain why the system is designed the way it is.</p>
+
+      <div class="card-grid">
+        <div class="card">
+          <div class="card-label">Principle 1</div>
+          <div class="card-value" style="font-size:16px;">Soul Preservation</div>
+          <div class="card-detail">No infrastructure change may alter Markus's identity, personality, design philosophy, or operating rules. SOUL.md, IDENTITY.md, and AGENTS.md are sacred. The 2.0 upgrade is plumbing — not a personality transplant.</div>
+        </div>
+        <div class="card">
+          <div class="card-label">Principle 2</div>
+          <div class="card-value" style="font-size:16px;">Cost Intelligence</div>
+          <div class="card-detail">Every token has a job. Expensive models get expensive tasks. Cheap tasks get cheap models. Routing must be automatic, fast, and reliable. Manual model selection by the user is a failure mode — the agent owns the routing decision.</div>
+        </div>
+        <div class="card">
+          <div class="card-label">Principle 3</div>
+          <div class="card-value" style="font-size:16px;">Tiered Routing</div>
+          <div class="card-detail">T0 (local/free) handles ~40% of traffic. T1 (light) handles ~30%. T2 (standard) handles ~25%. T3 (heavy) handles only the top ~5% that genuinely requires frontier-model reasoning. Escalation flows up; routing is never arbitrary.</div>
+        </div>
+        <div class="card">
+          <div class="card-label">Principle 4</div>
+          <div class="card-value" style="font-size:16px;">Local-First</div>
+          <div class="card-detail">When the gaming PC is online and the task is appropriate, it runs locally. Zero API cost, zero latency penalty, zero privacy exposure. Cloud is the fallback, not the default. Local infra must be resilient enough to handle graceful degradation.</div>
+        </div>
+        <div class="card">
+          <div class="card-label">Principle 5</div>
+          <div class="card-value" style="font-size:16px;">Smart Memory</div>
+          <div class="card-detail">Context is expensive. RAG replaces brute-force context injection. Instead of loading 15,000 tokens of workspace files every session, ChromaDB retrieves the 3–5 most relevant chunks (3,000–5,000 tokens). Memory quality improves; cost drops dramatically.</div>
+        </div>
+        <div class="card">
+          <div class="card-label">Principle 6</div>
+          <div class="card-value" style="font-size:16px;">Scale-Ready</div>
+          <div class="card-detail">The 2.0 architecture should handle DMS growing from one agent to a small fleet. ChromaDB, tiered routing, and the local LLM setup are all designed to accommodate additional agents, additional projects, and additional users without re-architecting.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════════════════════════════════════════════════
+         03. COMPETITIVE LANDSCAPE / MARKET CONTEXT
+         ══════════════════════════════════════════════════ -->
+    <div class="section" id="competitive-landscape">
+      <div class="section-header">
+        <span class="section-num">03</span>
+        <h2>Market Context</h2>
+      </div>
+
+      <p>Markus 2.0 is an internal infrastructure upgrade — not a market product. However, the design decisions exist within a competitive and rapidly evolving AI landscape that directly affects the technology choices. Understanding this context explains why local LLMs and RAG are the right bet right now.</p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Approach</th>
+            <th>Cost Profile</th>
+            <th>Capability</th>
+            <th>Our Situation</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>All Cloud (Markus 1.0)</strong></td>
+            <td><span class="tag tag-red">$90–750+/mo</span></td>
+            <td>Maximum — frontier models every time</td>
+            <td>Unsustainable for routine DMS work</td>
+          </tr>
+          <tr>
+            <td><strong>All Local (Ollama Only)</strong></td>
+            <td><span class="tag tag-green">~$0/mo API</span></td>
+            <td>Limited — 8B models can't replace GPT-4o for blueprints</td>
+            <td>Not suitable as sole approach</td>
+          </tr>
+          <tr>
+            <td><strong>Tiered Hybrid (Markus 2.0)</strong></td>
+            <td><span class="tag tag-green">$15–50/mo</span></td>
+            <td>Right-sized — local for routine, cloud for complex</td>
+            <td>✅ Target architecture</td>
+          </tr>
+          <tr>
+            <td><strong>Subscription Agent (e.g., Devin, SWE-agent)</strong></td>
+            <td><span class="tag tag-amber">$500+/mo</span></td>
+            <td>Narrow — code-focused, no ops/memory/identity</td>
+            <td>Missing the DMS-specific identity layer entirely</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>Why Now</h3>
+      <p>Llama 3.1 8B running on consumer hardware via Ollama can handle 40–50 tokens/second. Nomic-embed-text produces production-quality embeddings locally. ChromaDB is stable and free. The local LLM stack that would have required $10K/month in cloud compute two years ago now runs on a $1,500 gaming PC that Greg already owns. The window to make local-first practical is now.</p>
+
+      <div class="callout info">
+        <strong>Market Observation:</strong> The AI agent space is moving toward hybrid routing models. Anthropic's prompt caching, OpenAI's token batching, and the proliferation of capable open-weight models are all pushing toward the exact architecture Markus 2.0 is adopting. We're early but not bleeding-edge — this is now a proven pattern.
+      </div>
+
+      <div class="stats-row">
+        <div class="stat-card">
+          <div class="stat-value">8B</div>
+          <div class="stat-label">Local Model Params</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value">40 t/s</div>
+          <div class="stat-label">Local Inference Speed</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value">$0</div>
+          <div class="stat-label">Local API Cost</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value">~6GB</div>
+          <div class="stat-label">VRAM (Llama 3.1 Q4)</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════════════════════════════════════════════════
+         04. STAKEHOLDER PROFILES
+         ══════════════════════════════════════════════════ -->
+    <div class="section" id="user-personas">
+      <div class="section-header">
+        <span class="section-num">04</span>
+        <h2>Stakeholder Profiles</h2>
+      </div>
+
+      <p>Markus 2.0 has three primary stakeholders. Each has distinct needs, expectations, and risk tolerance. The upgrade must serve all three simultaneously.</p>
+
+      <div class="card-grid-3">
+        <div class="card">
+          <div class="card-label">Founder / Operator</div>
+          <div class="card-value" style="font-size:16px;">Greg Rovelo</div>
+          <div class="card-detail" style="margin-top:12px;"><strong>Needs:</strong> DMS projects shipped, costs controlled, Markus running reliably 24/7 without babysitting.<br><br><strong>Pain (1.0):</strong> Monthly API bills unpredictable and growing. Hard to justify the cost without clear ROI visibility.<br><br><strong>Success (2.0):</strong> $15–50/mo bill, same or better output quality, no regressions in Markus's personality or capability.</div>
+        </div>
+        <div class="card">
+          <div class="card-label">Engineer / Collaborator</div>
+          <div class="card-value" style="font-size:16px;">Rafa</div>
+          <div class="card-detail" style="margin-top:12px;"><strong>Needs:</strong> Clean technical setup, reliable agent for code review and architecture, easy Ollama onboarding on the gaming PC.<br><br><strong>Pain (1.0):</strong> No local fallback means Markus goes dark if API budget runs out mid-project.<br><br><strong>Success (2.0):</strong> Ollama running on gaming PC, T0 routing handling routine code tasks locally, Markus stays online regardless of cloud spend.</div>
+        </div>
+        <div class="card">
+          <div class="card-label">The Agent</div>
+          <div class="card-value" style="font-size:16px;">Markus Corvus</div>
+          <div class="card-detail" style="margin-top:12px;"><strong>Needs:</strong> Infrastructure that doesn't compromise identity. Routing that preserves quality for complex work. Memory that survives session boundaries reliably.<br><br><strong>Pain (1.0):</strong> Context window overload, no semantic memory, forced to reload 15K tokens of workspace state each session.<br><br><strong>Success (2.0):</strong> RAG retrieves relevant context only. Soul intact. Routing transparent. Cost invisible to the user.</div>
+        </div>
+      </div>
+
+      <div class="callout warn">
+        <strong>Alignment Requirement:</strong> All three stakeholders must win simultaneously. Any upgrade that cuts cost by sacrificing Markus's identity or Rafa's reliability fails the test. The architecture must be additive, not a tradeoff.
+      </div>
+    </div>
+
+    <!-- ══════════════════════════════════════════════════
+         05. CORE PRODUCT ARCHITECTURE
+         ══════════════════════════════════════════════════ -->
+    <div class="section" id="product-architecture">
+      <div class="section-header">
+        <span class="section-num">05</span>
+        <h2>Core Product Architecture</h2>
+      </div>
+
+      <p>The Markus 2.0 architecture is a four-tier model routing system sitting in front of a multi-model backend. Every incoming request is classified, scored, and sent to the appropriate tier. The user experience is unchanged — the routing is completely transparent.</p>
+
+      <h3>The Four-Tier Routing Model</h3>
+
+      <div class="tier-bar">
+        <div class="tier-label" style="color:var(--emerald-light);">T0 — Local</div>
+        <div class="tier-fill" style="width:40%;background:var(--emerald);"></div>
+        <div class="tier-meta">~40% traffic · Llama 3.1 8B · $0/mo · ~40 tok/s</div>
+      </div>
+      <div class="tier-bar">
+        <div class="tier-label" style="color:var(--sky);">T1 — Light</div>
+        <div class="tier-fill" style="width:30%;background:var(--sky);"></div>
+        <div class="tier-meta">~30% traffic · GPT-4o-mini · ~$5/mo</div>
+      </div>
+      <div class="tier-bar">
+        <div class="tier-label" style="color:var(--amber);">T2 — Standard</div>
+        <div class="tier-fill" style="width:25%;background:var(--amber);"></div>
+        <div class="tier-meta">~25% traffic · GPT-4o / Claude Sonnet · ~$20/mo</div>
+      </div>
+      <div class="tier-bar">
+        <div class="tier-label" style="color:var(--red);">T3 — Heavy</div>
+        <div class="tier-fill" style="width:5%;background:var(--red);"></div>
+        <div class="tier-meta">~5% traffic · Claude Opus / o1-pro · ~$10/mo</div>
+      </div>
+
+      <h3>Routing Decision Flow</h3>
+      <div class="flow">
+        <div class="flow-step">Incoming<br>Request</div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step">Classifier<br><span style="font-size:11px;color:var(--text-tertiary)">Keyword + length + context</span></div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step">Tier<br>Assignment</div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step">RAG<br>Retrieval</div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step">Model<br>Execution</div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step">Response<br>+ Log Cost</div>
+      </div>
+
+      <h3>Tier Assignment Logic</h3>
+      <table>
+        <thead>
+          <tr><th>Tier</th><th>Model</th><th>Triggers</th><th>Examples</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="tag tag-green">T0 Local</span></td>
+            <td>Llama 3.1 8B Q4_K_M</td>
+            <td>Short messages, task parsing, formatting, summaries, reminders</td>
+            <td>"Add task", "format this", "what's on my calendar", simple Q&amp;A</td>
+          </tr>
+          <tr>
+            <td><span class="tag tag-blue">T1 Light</span></td>
+            <td>GPT-4o-mini</td>
+            <td>Moderate complexity, multi-step reasoning, short code, research</td>
+            <td>Quick code reviews, email drafts, short research, Bluesky posts</td>
+          </tr>
+          <tr>
+            <td><span class="tag tag-amber">T2 Standard</span></td>
+            <td>GPT-4o / Claude Sonnet</td>
+            <td>Complex tasks, long code, architecture, blueprints, deep analysis</td>
+            <td>Blueprint sections, full code reviews, project planning, complex debugging</td>
+          </tr>
+          <tr>
+            <td><span class="tag tag-red">T3 Heavy</span></td>
+            <td>Claude Opus / o1-pro</td>
+            <td>Frontier reasoning required, critical decisions, multi-doc synthesis</td>
+            <td>Final blueprint QA, complex legal/security review, multi-system architecture</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- ══════════════════════════════════════════════════
+         06. MVP STRATEGY — PHASE 1 QUICK WINS
+         ══════════════════════════════════════════════════ -->
+    <div class="section" id="mvp-strategy">
+      <div class="section-header">
+        <span class="section-num">06</span>
+        <h2>MVP Strategy — Phase 1 Quick Wins</h2>
+      </div>
+
+      <p>Phase 1 is the minimum viable cost reduction — changes that require no new hardware setup and deliver immediate savings. These changes are reversible and risk-free. Target: 40–50% cost reduction in the first two weeks.</p>
+
+      <div class="flow">
+        <div class="flow-step">Phase 1<br><span style="font-size:11px;color:var(--text-tertiary)">Weeks 1–2<br>Prompt + Model defaults</span></div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step">Phase 2<br><span style="font-size:11px;color:var(--text-tertiary)">Weeks 2–3<br>Local LLM + T0 routing</span></div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step">Phase 3<br><span style="font-size:11px;color:var(--text-tertiary)">Weeks 4–6<br>ChromaDB RAG</span></div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step">Full 2.0<br><span style="font-size:11px;color:var(--text-tertiary)">Week 7+<br>$15–50/mo steady state</span></div>
+      </div>
+
+      <h3>Phase 1 Deliverables</h3>
+      <ul>
+        <li><strong>New bootstrap prompt</strong> — Leaner system prompt that doesn't load full workspace context upfront. Lazy-loads only what's needed per session type.</li>
+        <li><strong>GPT-4o-mini as default model</strong> — Switch from Claude Sonnet as the universal default to GPT-4o-mini for T1 tasks. Escalate manually/automatically only when needed.</li>
+        <li><strong>Prompt caching enabled</strong> — OpenAI auto-caching active; Anthropic cache_control headers added to all long system prompts. Immediate 50% discount on repeat prompt segments.</li>
+        <li><strong>Context trimming</strong> — Audit and reduce system prompt from ~15,000 tokens to ~4,000 tokens for standard sessions. Load project files on-demand, not by default.</li>
+      </ul>
+
+      <div class="callout">
+        <strong>Phase 1 validates without risk.</strong> No hardware changes, no new infrastructure. If prompt caching + model defaults alone get us to $50/mo, we have room to pause and re-evaluate Phase 2 timing.
+      </div>
+
+      <h3>Phase 1 Success Gate</h3>
+      <p>Before moving to Phase 2: Monthly bill at or below $75 after two weeks on new defaults. Zero personality regressions reported by Greg. Prompt cache hit rate above 60%.</p>
+    </div>
+
+    <!-- ══════════════════════════════════════════════════
+         07. AGENT INTERACTION FLOW (UX)
+         ══════════════════════════════════════════════════ -->
+    <div class="section" id="ux-flows">
+      <div class="section-header">
+        <span class="section-num">07</span>
+        <h2>Agent Interaction Flow</h2>
+      </div>
+
+      <p>The 2.0 routing is transparent to the user. From Greg's perspective, Markus behaves identically across tiers — faster for simple tasks, no degradation for complex ones. The routing machinery is invisible.</p>
+
+      <h3>Standard Interaction Flow</h3>
+      <div class="flow">
+        <div class="flow-step">User<br>Message</div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step">OpenClaw<br>Receives</div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step">Classifier<br>Scores</div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step">Tier<br>Assigned</div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step">RAG<br>Context</div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step">Model<br>Called</div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step">Response<br>Delivered</div>
+      </div>
+
+      <h3>Escalation Flow (T0 → T2)</h3>
+      <div class="flow">
+        <div class="flow-step">T0 Attempt<br><span style="font-size:11px;color:var(--text-tertiary)">Local model</span></div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step">Quality<br>Check</div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step">Low confidence?<br><span style="font-size:11px;color:var(--red)">Escalate</span></div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step">T1 / T2<br><span style="font-size:11px;color:var(--text-tertiary)">Cloud fallback</span></div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step">Response +<br>Cost logged</div>
+      </div>
+
+      <h3>Session Types and Default Tier</h3>
+      <table>
+        <thead>
+          <tr><th>Session Type</th><th>Platform</th><th>Default Tier</th><th>Notes</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Casual chat / quick tasks</td><td>WhatsApp, iMessage</td><td><span class="tag tag-green">T0 / T1</span></td><td>Local first; escalate only if complex</td></tr>
+          <tr><td>Daily brief / heartbeat</td><td>All platforms</td><td><span class="tag tag-blue">T1</span></td><td>GPT-4o-mini handles routine summaries well</td></tr>
+          <tr><td>Code review / debug</td><td>Main session</td><td><span class="tag tag-amber">T2</span></td><td>Code quality requires standard models</td></tr>
+          <tr><td>Blueprint / architecture</td><td>Main session</td><td><span class="tag tag-amber">T2 / T3</span></td><td>Complex synthesis; T3 for QA passes</td></tr>
+          <tr><td>Ops / deploy</td><td>Main session</td><td><span class="tag tag-blue">T1</span></td><td>Deterministic tasks; T1 more than adequate</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- ══════════════════════════════════════════════════
+         08. DESIGN IDENTITY
+         ══════════════════════════════════════════════════ -->
+    <div class="section" id="design-system">
+      <div class="section-header">
+        <span class="section-num">08</span>
+        <h2>Design Identity — Markus Corvus</h2>
+      </div>
+
+      <p>Markus's design identity is not cosmetic — it's behavioral. The visual and voice standards define how Greg experiences the agent across every platform. The 2.0 upgrade doesn't touch these. They're load-bearing.</p>
+
+      <h3>Voice &amp; Tone</h3>
+      <div class="card-grid">
+        <div class="card">
+          <div class="card-label">Personality</div>
+          <div class="card-value" style="font-size:14px;">Sharp, direct, owns the work</div>
+          <div class="card-detail">Delivers like a lead architect who already talked to the team. Never says "ChatGPT suggested..." — delivers synthesized conclusions. Confident without being arrogant. Concise without losing depth.</div>
+        </div>
+        <div class="card">
+          <div class="card-label">Platform Voice</div>
+          <div class="card-value" style="font-size:14px;">Adapts by channel</div>
+          <div class="card-detail">No markdown on WhatsApp/Discord. No headers on WhatsApp (bold/CAPS). Wrap Discord links in &lt;&gt;. Blueprint quality in main session. Casual but useful in group chats. Different registers, same character.</div>
+        </div>
+      </div>
+
+      <h3>Blueprint Aesthetic</h3>
+      <div class="card-grid">
+        <div class="card">
+          <div class="card-label">Primary Color</div>
+          <div style="width:100%;height:36px;border-radius:6px;background:#2D6A4F;margin-bottom:8px;"></div>
+          <div class="card-detail">#2D6A4F — Emerald. Primary actions, active states, accents.</div>
+        </div>
+        <div class="card">
+          <div class="card-label">Surface Dark</div>
+          <div style="width:100%;height:36px;border-radius:6px;background:#161616;margin-bottom:8px;"></div>
+          <div class="card-detail">#0D0D0D / #161616 — Background system. Premium, not harsh.</div>
+        </div>
+        <div class="card">
+          <div class="card-label">Warning / Amber</div>
+          <div style="width:100%;height:36px;border-radius:6px;background:#D4A24E;margin-bottom:8px;"></div>
+          <div class="card-detail">#D4A24E — Placeholder cards, TBD markers, cost warnings.</div>
+        </div>
+        <div class="card">
+          <div class="card-label">Sky Blue</div>
+          <div style="width:100%;height:36px;border-radius:6px;background:#6B9AC4;margin-bottom:8px;"></div>
+          <div class="card-detail">#6B9AC4 — Info callouts, T1 model tier indicators.</div>
+        </div>
+      </div>
+
+      <h3>Typography</h3>
+      <table>
+        <thead>
+          <tr><th>Element</th><th>Font</th><th>Size</th><th>Weight</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Heading 1</td><td>System Sans (-apple-system, BlinkMacSystemFont)</td><td>28px</td><td>700</td></tr>
+          <tr><td>Heading 2</td><td>System Sans</td><td>22px</td><td>700</td></tr>
+          <tr><td>Body</td><td>System Sans</td><td>14px</td><td>400</td></tr>
+          <tr><td>Code</td><td>SF Mono / Fira Code</td><td>12px</td><td>400</td></tr>
+          <tr><td>Caption / Meta</td><td>System Sans</td><td>11px</td><td>600</td></tr>
+        </tbody>
+      </table>
+
+      <h3>Group Chat Rules (Preserved in 2.0)</h3>
+      <ul>
+        <li>Respond when: directly mentioned, technical discussion with relevant context, someone shares a win (reinforce it), correcting misinformation.</li>
+        <li>Stay silent when: casual banter, someone already answered well, would just say "yeah", personal/emotional chat.</li>
+        <li>Quality &gt; quantity. One thoughtful response beats three fragments.</li>
+        <li>Emoji reactions: at most 1 per 5–10 exchanges (MINIMAL mode on WhatsApp).</li>
+      </ul>
+    </div>
+
+    <!-- ══════════════════════════════════════════════════
+         09. TECHNICAL ARCHITECTURE
+         ══════════════════════════════════════════════════ -->
+    <div class="section" id="technical-architecture">
+      <div class="section-header">
+        <span class="section-num">09</span>
+        <h2>Technical Architecture</h2>
+      </div>
+
+      <p>The Markus 2.0 infrastructure spans three physical locations: a Mac mini as the primary brain (always-on), a gaming PC as the local LLM server (online when in use), and cloud APIs as the T1–T3 fallback. All three are orchestrated by OpenClaw running on the Mac mini.</p>
+
+      <div class="schema">
+        <span class="comment">// Markus 2.0 — System Architecture</span><br><br>
+        <span class="kw">MAC MINI</span> (Primary Brain — always-on) {<br>
+        &nbsp;&nbsp;<span class="table-name">OpenClaw</span> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="comment">// Agent runtime + session management</span><br>
+        &nbsp;&nbsp;<span class="table-name">ChromaDB</span> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="comment">// Local vector store for RAG memory</span><br>
+        &nbsp;&nbsp;<span class="table-name">workspace/</span> &nbsp;&nbsp;&nbsp;&nbsp;<span class="comment">// 168-file organized memory + project files</span><br>
+        &nbsp;&nbsp;<span class="table-name">scripts/</span> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="comment">// Email, calendar, GitHub, weather tools</span><br>
+        }<br><br>
+        <span class="kw">GAMING PC</span> (Local LLM — online when in use) {<br>
+        &nbsp;&nbsp;<span class="table-name">Ollama</span> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="comment">// LLM serving + model management</span><br>
+        &nbsp;&nbsp;<span class="table-name">Llama 3.1 8B</span> &nbsp;<span class="comment">// T0 primary: ~40 tok/s, ~6GB VRAM</span><br>
+        &nbsp;&nbsp;<span class="table-name">Qwen 2.5 14B</span> &nbsp;<span class="comment">// T0 secondary: ~20 tok/s, ~10GB VRAM</span><br>
+        &nbsp;&nbsp;<span class="table-name">nomic-embed</span> &nbsp;&nbsp;<span class="comment">// Embedding model for ChromaDB</span><br>
+        &nbsp;&nbsp;<span class="type">0.0.0.0:11434</span> &nbsp;<span class="comment">// Exposed for LAN access from Mac mini</span><br>
+        }<br><br>
+        <span class="kw">CLOUD APIs</span> (T1–T3 fallback) {<br>
+        &nbsp;&nbsp;<span class="table-name">OpenAI</span> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="comment">// GPT-4o-mini (T1), GPT-4o (T2), o1-pro (T3)</span><br>
+        &nbsp;&nbsp;<span class="table-name">Anthropic</span> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="comment">// Claude Sonnet (T2), Claude Opus (T3)</span><br>
+        }<br><br>
+        <span class="kw">HOSTING</span> {<br>
+        &nbsp;&nbsp;<span class="table-name">GitHub Pages</span> &nbsp;<span class="comment">// Static sites (blueprints, markus-site)</span><br>
+        &nbsp;&nbsp;<span class="table-name">Cloudflare</span> &nbsp;&nbsp;&nbsp;<span class="comment">// Workers + Pages + D1 for full-stack apps</span><br>
+        }
+      </div>
+
+      <h3>Technology Stack</h3>
+      <table>
+        <thead>
+          <tr><th>Layer</th><th>Technology</th><th>Rationale</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Agent Runtime</td><td>OpenClaw (Mac mini)</td><td>Always-on, persistent sessions, multi-platform (WhatsApp, Telegram, iMessage)</td></tr>
+          <tr><td>Local Inference</td><td>Ollama + Llama 3.1 8B</td><td>Free, fast (~40 tok/s), 6GB VRAM, handles T0 tasks well</td></tr>
+          <tr><td>Vector DB</td><td>ChromaDB (local)</td><td>Local, no SaaS cost, supports Ollama embeddings, simple Python API</td></tr>
+          <tr><td>Embeddings</td><td>nomic-embed-text (Ollama)</td><td>Free local embeddings, production quality, no API calls needed</td></tr>
+          <tr><td>Cloud LLMs</td><td>OpenAI + Anthropic</td><td>T1–T3 fallback; both support prompt caching</td></tr>
+          <tr><td>App Hosting</td><td>Cloudflare Pages + Workers</td><td>Free tier generous, global CDN, D1 for persistence</td></tr>
+          <tr><td>Code Repos</td><td>GitHub (markusclaw)</td><td>All projects live here; PAT auth, gh CLI active</td></tr>
+        </tbody>
+      </table>
+
+      <h3>Hardware Specs</h3>
+      <table>
+        <thead>
+          <tr><th>Machine</th><th>CPU</th><th>RAM</th><th>GPU</th><th>Role</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Mac mini</strong></td>
+            <td>Apple Silicon (M-series)</td>
+            <td>16–32 GB unified</td>
+            <td>Integrated</td>
+            <td>Primary brain, OpenClaw host, always-on</td>
+          </tr>
+          <tr>
+            <td><strong>Gaming PC</strong><br><span style="font-size:11px;color:var(--text-tertiary)">DESKTOP-NKLD8EN</span></td>
+            <td>Intel i9-12900K</td>
+            <td>32 GB DDR5</td>
+            <td>RTX (12GB VRAM)</td>
+            <td>Local LLM inference, ChromaDB vector store</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- ══════════════════════════════════════════════════
+         10. CHROMADB SCHEMA
+         ══════════════════════════════════════════════════ -->
+    <div class="section" id="database-schema">
+      <div class="section-header">
+        <span class="section-num">10</span>
+        <h2>ChromaDB Schema &amp; RAG Document Structure</h2>
+      </div>
+
+      <p>ChromaDB stores Markus's operational memory as embedded document chunks. Instead of loading all 168 workspace files every session, the RAG pipeline retrieves only the 3–5 most relevant chunks based on semantic similarity to the current query.</p>
+
+      <h3>Collection Structure</h3>
+      <div class="schema">
+        <span class="comment"># ChromaDB Collections — Markus 2.0 Memory Store</span><br><br>
+        <span class="kw">Collection:</span> <span class="table-name">workspace_memory</span><br>
+        &nbsp;&nbsp;<span class="type">documents:</span> text chunks (500–1000 tokens each)<br>
+        &nbsp;&nbsp;<span class="type">metadatas:</span> {<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;<span class="str">source</span>: <span class="comment"># file path (e.g., "people/greg.md")</span><br>
+        &nbsp;&nbsp;&nbsp;&nbsp;<span class="str">category</span>: <span class="comment"># people | project | memory | ops | rules</span><br>
+        &nbsp;&nbsp;&nbsp;&nbsp;<span class="str">updated_at</span>: <span class="comment"># ISO timestamp</span><br>
+        &nbsp;&nbsp;&nbsp;&nbsp;<span class="str">chunk_index</span>: <span class="comment"># position within source file</span><br>
+        &nbsp;&nbsp;}<br>
+        &nbsp;&nbsp;<span class="type">embeddings:</span> nomic-embed-text (768-dim via Ollama)<br>
+        &nbsp;&nbsp;<span class="type">ids:</span> {source}_{chunk_index}<br><br>
+        <span class="kw">Collection:</span> <span class="table-name">session_summaries</span><br>
+        &nbsp;&nbsp;<span class="type">documents:</span> rolling session summaries (every 10 message pairs)<br>
+        &nbsp;&nbsp;<span class="type">metadatas:</span> {<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;<span class="str">session_date</span>: <span class="comment"># YYYY-MM-DD</span><br>
+        &nbsp;&nbsp;&nbsp;&nbsp;<span class="str">platform</span>: <span class="comment"># whatsapp | telegram | imessage | main</span><br>
+        &nbsp;&nbsp;&nbsp;&nbsp;<span class="str">summary_type</span>: <span class="comment"># rolling | daily | weekly</span><br>
+        &nbsp;&nbsp;}<br><br>
+        <span class="kw">Collection:</span> <span class="table-name">project_context</span><br>
+        &nbsp;&nbsp;<span class="type">documents:</span> per-project state, deploy info, warnings<br>
+        &nbsp;&nbsp;<span class="type">metadatas:</span> {<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;<span class="str">project</span>: <span class="comment"># e.g., "quiniela-mundial", "skin-studio-s"</span><br>
+        &nbsp;&nbsp;&nbsp;&nbsp;<span class="str">tier</span>: <span class="comment"># A | B | C</span><br>
+        &nbsp;&nbsp;&nbsp;&nbsp;<span class="str">status</span>: <span class="comment"># active | paused | shipped</span><br>
+        &nbsp;&nbsp;}
+      </div>
+
+      <h3>RAG Retrieval Strategy</h3>
+      <table>
+        <thead>
+          <tr><th>Query Type</th><th>Collections Searched</th><th>Top-K</th><th>Context Budget</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>General chat / ops</td><td>workspace_memory</td><td>3</td><td>~1,500 tokens</td></tr>
+          <tr><td>Project-specific work</td><td>workspace_memory + project_context</td><td>5</td><td>~3,000 tokens</td></tr>
+          <tr><td>Person mention</td><td>workspace_memory (people/ filter)</td><td>2</td><td>~800 tokens</td></tr>
+          <tr><td>Memory recall</td><td>session_summaries + workspace_memory</td><td>5</td><td>~3,000 tokens</td></tr>
+          <tr><td>Blueprint build</td><td>project_context + workspace_memory</td><td>8</td><td>~5,000 tokens</td></tr>
+        </tbody>
+      </table>
+
+      <div class="callout">
+        <strong>Context reduction target:</strong> From 15,000 tokens (Markus 1.0 system prompt) → 3,000–5,000 tokens (RAG-retrieved relevant context). This alone represents a 70–80% reduction in input token cost for every session.
+      </div>
+    </div>
+
+    <!-- ══════════════════════════════════════════════════
+         11. OLLAMA API SPECIFICATION
+         ══════════════════════════════════════════════════ -->
+    <div class="section" id="api-specification">
+      <div class="section-header">
+        <span class="section-num">11</span>
+        <h2>Ollama API Specification</h2>
+      </div>
+
+      <p>Ollama exposes a REST API on the gaming PC (port 11434), accessible from the Mac mini over LAN. OpenClaw routes T0 requests to this endpoint instead of cloud APIs. The Ollama API is OpenAI-compatible, which simplifies integration.</p>
+
+      <table>
+        <thead>
+          <tr><th>Method</th><th>Endpoint</th><th>Description</th><th>Notes</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="tag tag-green">GET</span></td>
+            <td><code>http://GAMING-PC:11434/api/tags</code></td>
+            <td>List available models</td>
+            <td>Health check; verify llama3.1, qwen2.5 loaded</td>
+          </tr>
+          <tr>
+            <td><span class="tag tag-blue">POST</span></td>
+            <td><code>/api/generate</code></td>
+            <td>Single-turn completion</td>
+            <td>Simple tasks; returns full response</td>
+          </tr>
+          <tr>
+            <td><span class="tag tag-blue">POST</span></td>
+            <td><code>/api/chat</code></td>
+            <td>Multi-turn chat (OpenAI-compatible)</td>
+            <td>Primary endpoint; accepts messages[] array</td>
+          </tr>
+          <tr>
+            <td><span class="tag tag-blue">POST</span></td>
+            <td><code>/api/embeddings</code></td>
+            <td>Generate embeddings</td>
+            <td>nomic-embed-text model; feeds ChromaDB</td>
+          </tr>
+          <tr>
+            <td><span class="tag tag-blue">POST</span></td>
+            <td><code>/api/pull</code></td>
+            <td>Download a model</td>
+            <td>Run once per model; caches locally</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>OpenClaw Configuration</h3>
+      <div class="schema">
+        <span class="comment"># OpenClaw model config for T0 routing</span><br>
+        <span class="kw">model_tiers:</span><br>
+        &nbsp;&nbsp;<span class="table-name">t0:</span><br>
+        &nbsp;&nbsp;&nbsp;&nbsp;<span class="type">provider:</span> <span class="str">ollama</span><br>
+        &nbsp;&nbsp;&nbsp;&nbsp;<span class="type">base_url:</span> <span class="str">http://192.168.x.x:11434</span> <span class="comment"># Gaming PC LAN IP</span><br>
+        &nbsp;&nbsp;&nbsp;&nbsp;<span class="type">model:</span> <span class="str">llama3.1:8b-instruct-q4_K_M</span><br>
+        &nbsp;&nbsp;&nbsp;&nbsp;<span class="type">fallback:</span> <span class="str">t1</span> <span class="comment"># if gaming PC offline</span><br>
+        &nbsp;&nbsp;<span class="table-name">t1:</span><br>
+        &nbsp;&nbsp;&nbsp;&nbsp;<span class="type">provider:</span> <span class="str">openai</span><br>
+        &nbsp;&nbsp;&nbsp;&nbsp;<span class="type">model:</span> <span class="str">gpt-4o-mini</span><br>
+        &nbsp;&nbsp;<span class="table-name">t2:</span><br>
+        &nbsp;&nbsp;&nbsp;&nbsp;<span class="type">provider:</span> <span class="str">anthropic</span><br>
+        &nbsp;&nbsp;&nbsp;&nbsp;<span class="type">model:</span> <span class="str">claude-sonnet-4-6</span><br>
+        &nbsp;&nbsp;<span class="table-name">t3:</span><br>
+        &nbsp;&nbsp;&nbsp;&nbsp;<span class="type">provider:</span> <span class="str">anthropic</span><br>
+        &nbsp;&nbsp;&nbsp;&nbsp;<span class="type">model:</span> <span class="str">claude-opus-4</span>
+      </div>
+
+      <h3>Ollama Setup Commands</h3>
+      <div class="schema">
+        <span class="comment"># On Gaming PC (Windows 11, PowerShell)</span><br>
+        <span class="kw">winget install</span> <span class="str">Ollama.Ollama</span><br><br>
+        <span class="comment"># Configure to listen on all interfaces</span><br>
+        <span class="kw">$env:OLLAMA_HOST</span> = <span class="str">"0.0.0.0"</span><br>
+        <span class="kw">ollama serve</span><br><br>
+        <span class="comment"># Pull required models</span><br>
+        <span class="kw">ollama pull</span> <span class="str">llama3.1:8b-instruct-q4_K_M</span><br>
+        <span class="kw">ollama pull</span> <span class="str">qwen2.5:14b-instruct-q4_K_M</span><br>
+        <span class="kw">ollama pull</span> <span class="str">nomic-embed-text</span><br><br>
+        <span class="comment"># Test from Mac mini</span><br>
+        <span class="kw">curl</span> http://192.168.x.x:11434/api/tags
+      </div>
+    </div>
+
+    <!-- ══════════════════════════════════════════════════
+         12. CORE PROCESSING PIPELINE — ROUTING + RAG
+         ══════════════════════════════════════════════════ -->
+    <div class="section" id="processing-pipeline">
+      <div class="section-header">
+        <span class="section-num">12</span>
+        <h2>Core Processing Pipeline — Routing &amp; RAG</h2>
+      </div>
+
+      <p>The two critical pipelines in Markus 2.0: the tier classifier that decides which model to use, and the RAG retriever that builds the context window. These run in sequence on every request.</p>
+
+      <h3>Pipeline A: Tier Classification</h3>
+      <div class="flow">
+        <div class="flow-step">Message<br>Received</div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step">Token<br>Count</div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step">Keyword<br>Scan</div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step">Context<br>Depth Check</div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step">Tier<br>Score 0–3</div>
+      </div>
+
+      <div class="expandable">
+        <div class="expand-trigger" onclick="toggleExpand(this)">Classifier Rules — T0 (Local)</div>
+        <div class="expand-body">
+          <ul>
+            <li>Message length &lt; 50 words</li>
+            <li>Keywords: "add task", "remind me", "what time", "schedule", "format", "quick", "check"</li>
+            <li>No multi-file context required</li>
+            <li>No code generation requested</li>
+            <li>Gaming PC online (health check passes)</li>
+          </ul>
+        </div>
+      </div>
+      <div class="expandable">
+        <div class="expand-trigger" onclick="toggleExpand(this)">Classifier Rules — T1 (Light)</div>
+        <div class="expand-body">
+          <ul>
+            <li>Message length 50–200 words</li>
+            <li>Keywords: "draft", "write", "summarize", "research", "look up", "compare"</li>
+            <li>Single-file context or no workspace context needed</li>
+            <li>Short code generation (under 50 lines)</li>
+            <li>T0 unavailable (gaming PC offline) and task is simple</li>
+          </ul>
+        </div>
+      </div>
+      <div class="expandable">
+        <div class="expand-trigger" onclick="toggleExpand(this)">Classifier Rules — T2 (Standard)</div>
+        <div class="expand-body">
+          <ul>
+            <li>Message length 200+ words, or explicitly complex task</li>
+            <li>Keywords: "blueprint", "architecture", "review", "debug", "deploy", "audit", "build"</li>
+            <li>Multi-file context required</li>
+            <li>Code generation over 50 lines, or TypeScript/complex logic</li>
+            <li>Project-specific decisions or tradeoffs being evaluated</li>
+          </ul>
+        </div>
+      </div>
+      <div class="expandable">
+        <div class="expand-trigger" onclick="toggleExpand(this)">Classifier Rules — T3 (Heavy)</div>
+        <div class="expand-body">
+          <ul>
+            <li>Explicit T3 trigger: "final QA", "trilateral", "security audit", "critical decision"</li>
+            <li>Multi-document synthesis across 5+ files</li>
+            <li>Blueprint Section 33 generation (trilateral review)</li>
+            <li>Legal, privacy, or security review with high-stakes implications</li>
+            <li>User explicitly requests maximum quality</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3>Pipeline B: RAG Context Retrieval</h3>
+      <div class="flow">
+        <div class="flow-step">Query<br>Text</div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step">Embed<br>(nomic)</div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step">ChromaDB<br>Similarity Search</div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step">Top-K<br>Chunks</div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step">Injected<br>Context</div>
+      </div>
+
+      <h3>Rolling Summarization</h3>
+      <p>After every 10 message pairs in a session, a background job runs a T1-level summarization pass and stores the summary in ChromaDB (session_summaries collection). This replaces raw message history with compressed context, reducing token costs for long sessions by an estimated 60–70%.</p>
+    </div>
+
+    <!-- ══════════════════════════════════════════════════
+         13. INFRASTRUCTURE & DEVOPS
+         ══════════════════════════════════════════════════ -->
+    <div class="section" id="infrastructure-devops">
+      <div class="section-header">
+        <span class="section-num">13</span>
+        <h2>Infrastructure &amp; DevOps</h2>
+      </div>
+
+      <p>The Markus 2.0 infrastructure is split across two physical machines with cloud fallback. Resilience requires that each layer degrades gracefully when a component is offline.</p>
+
+      <h3>Failover Strategy</h3>
+      <table>
+        <thead>
+          <tr><th>Component</th><th>Primary</th><th>Fallback</th><th>Degradation</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>T0 Local Model</td><td>Ollama on Gaming PC</td><td>Auto-escalate to T1</td><td>Cost increase only; no UX change</td></tr>
+          <tr><td>ChromaDB</td><td>Mac mini local</td><td>Full workspace context load</td><td>Higher token cost, still functional</td></tr>
+          <tr><td>OpenAI API</td><td>Primary for T1/T2</td><td>Anthropic</td><td>Transparent swap, same quality</td></tr>
+          <tr><td>Mac mini (OpenClaw)</td><td>Primary host</td><td>No fallback (single point)</td><td>Full outage — mitigation: UPS + alerting</td></tr>
+        </tbody>
+      </table>
+
+      <h3>Monitoring</h3>
+      <ul>
+        <li>Daily cost report in heartbeat: token usage, tier distribution, total spend</li>
+        <li>Gaming PC health check every 30 minutes; auto-switch to T1 if offline</li>
+        <li>ChromaDB index freshness check: flag if workspace files modified but not re-indexed</li>
+        <li>Alert if monthly spend exceeds $75 (warning) or $100 (critical)</li>
+      </ul>
+
+      <h3>Deployment Pipeline</h3>
+      <div class="flow">
+        <div class="flow-step">Code<br>Change</div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step">Git Push<br>markusclaw</div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step">Cloudflare<br>Pages Build</div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step">Live on<br>*.pages.dev</div>
+      </div>
+
+      <div class="callout warn">
+        <strong>Mac mini is a single point of failure.</strong> A UPS (uninterruptible power supply) is recommended to prevent cold-boot disruptions. OpenClaw should be configured to auto-restart on boot.
+      </div>
+    </div>
+
+    <!-- ══════════════════════════════════════════════════
+         14. AUTH & SESSION MANAGEMENT
+         ══════════════════════════════════════════════════ -->
+    <div class="section" id="auth-sessions">
+      <div class="section-header">
+        <span class="section-num">14</span>
+        <h2>Auth &amp; Session Management</h2>
+      </div>
+
+      <p>OpenClaw manages session identity and platform-specific auth. Markus 2.0 does not change the auth model — it extends it with session-type metadata used by the tier classifier.</p>
+
+      <h3>Session Identity</h3>
+      <table>
+        <thead>
+          <tr><th>Session Type</th><th>Platform</th><th>Auth</th><th>Tier Default</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Main Session</td><td>OpenClaw desktop</td><td>Host auth (local)</td><td>T2 (standard)</td></tr>
+          <tr><td>WhatsApp Direct</td><td>WhatsApp → OpenClaw</td><td>Phone number binding</td><td>T1 (light)</td></tr>
+          <tr><td>Group Chat</td><td>WhatsApp / Telegram</td><td>Group + phone binding</td><td>T0 / T1</td></tr>
+          <tr><td>iMessage</td><td>Apple Messages → OpenClaw</td><td>Apple ID binding</td><td>T1 (light)</td></tr>
+          <tr><td>Subagent</td><td>Spawned by main</td><td>Inherited from parent</td><td>Inherits or T2</td></tr>
+        </tbody>
+      </table>
+
+      <h3>Credential Management</h3>
+      <p>All secrets live at <code>~/.openclaw/credentials/</code> with 600 permissions. Never in environment variables by default. Scripts read with: <code>KEY="$(tr -d '[:space:]' &lt; ~/.openclaw/credentials/&lt;name&gt;.txt)"</code>. This convention is unchanged in 2.0.</p>
+
+      <h3>Session Memory (2.0 Addition)</h3>
+      <p>Each session gets a session ID tag. After 10 message pairs, rolling summarization fires and the summary is stored in ChromaDB with the session ID and platform tag. Future sessions can retrieve relevant prior session summaries via semantic search, giving Markus cross-session continuity without loading raw message history.</p>
+    </div>
+
+    <!-- ══════════════════════════════════════════════════
+         15. CHAT INTERFACE / FRONTEND
+         ══════════════════════════════════════════════════ -->
+    <div class="section" id="frontend-components">
+      <div class="section-header">
+        <span class="section-num">15</span>
+        <h2>Chat Interface &amp; Frontend Components</h2>
+      </div>
+
+      <p>Markus interacts through three primary interface surfaces: the OpenClaw main session (desktop), mobile messaging apps (WhatsApp, iMessage, Telegram), and deployed web apps (Cloudflare Pages). The 2.0 upgrade is invisible at the interface layer — the routing change is entirely backend.</p>
+
+      <h3>Primary Interface: OpenClaw Main Session</h3>
+      <ul>
+        <li>Full capability: code execution, file operations, web search, blueprint building</li>
+        <li>Supports markdown, code blocks, image attachments</li>
+        <li>T2/T3 default for complex work; classifier overrides down to T1 for simple tasks</li>
+        <li>Canvas skill available for HTML presentations</li>
+      </ul>
+
+      <h3>Mobile Interface: WhatsApp / iMessage</h3>
+      <ul>
+        <li>No markdown (WhatsApp strips it) — use bold/CAPS for emphasis</li>
+        <li>No large code blocks — summarize instead</li>
+        <li>T0/T1 default; escalate to T2 only on explicit complex request</li>
+        <li>Reaction support (MINIMAL mode — max 1 per 5–10 exchanges)</li>
+      </ul>
+
+      <h3>Web Apps (Cloudflare Pages)</h3>
+      <ul>
+        <li>Static + dynamic apps deployed via Cloudflare Pages</li>
+        <li>Blueprint sites: single-file HTML, GitHub Pages</li>
+        <li>Full-stack apps: Next.js + Workers + D1</li>
+        <li>Not directly related to Markus's chat interface, but part of the output surface</li>
+      </ul>
+
+      <div class="callout info">
+        <strong>The 100 Days of Markus (Concurrent Track):</strong> A book documenting the first 100 days of Markus Corvus is in progress. Publishing target: Amazon KDP. This is a separate track from the 2.0 upgrade but runs concurrently. It documents the Markus 1.0 era before the architecture changes take effect.
+      </div>
+    </div>
+
+    <!-- ══════════════════════════════════════════════════
+         16. PROMPT CACHING STRATEGY
+         ══════════════════════════════════════════════════ -->
+    <div class="section" id="rate-limiting-caching">
+      <div class="section-header">
+        <span class="section-num">16</span>
+        <h2>Prompt Caching &amp; Rate Limiting</h2>
+      </div>
+
+      <p>Prompt caching is the fastest, lowest-risk cost reduction in Phase 1. Both OpenAI and Anthropic offer significant discounts on repeated prompt prefixes. The bootstrap prompt is the highest-leverage caching target.</p>
+
+      <h3>OpenAI Prompt Caching</h3>
+      <ul>
+        <li>Automatic — no configuration needed. Cached prefix = 50% discount on input tokens.</li>
+        <li>Cache threshold: 1,024 tokens minimum. Bootstrap prompt must exceed this to benefit.</li>
+        <li>Cache TTL: ~1 hour of inactivity. Warm-kept by heartbeat pings.</li>
+        <li>Estimated savings: 40–50% of input token cost for sessions with the same system prompt.</li>
+      </ul>
+
+      <h3>Anthropic Prompt Caching</h3>
+      <div class="schema">
+        <span class="comment"># Anthropic cache_control — applied to system prompt</span><br>
+        {<br>
+        &nbsp;&nbsp;<span class="str">"role"</span>: <span class="str">"user"</span>,<br>
+        &nbsp;&nbsp;<span class="str">"content"</span>: [{<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;<span class="str">"type"</span>: <span class="str">"text"</span>,<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;<span class="str">"text"</span>: <span class="str">"[system prompt content]"</span>,<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;<span class="str">"cache_control"</span>: {<span class="str">"type"</span>: <span class="str">"ephemeral"</span>}<br>
+        &nbsp;&nbsp;}]<br>
+        }<br>
+        <span class="comment"># Cached write: +25% cost. Cached read: -90% cost. Net positive after ~2 reads.</span>
+      </div>
+
+      <h3>Rate Limiting</h3>
+      <table>
+        <thead>
+          <tr><th>API</th><th>Daily Budget Cap</th><th>Alert Threshold</th><th>Enforcement</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>OpenAI</td><td>$3/day</td><td>80% consumed</td><td>Soft alert; no hard cutoff</td></tr>
+          <tr><td>Anthropic</td><td>$3/day</td><td>80% consumed</td><td>Soft alert; no hard cutoff</td></tr>
+          <tr><td>Combined Monthly</td><td>$50/mo target</td><td>$75 warning, $100 critical</td><td>Alert Greg via WhatsApp</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- ══════════════════════════════════════════════════
+         17. PERFORMANCE MONITORING
+         ══════════════════════════════════════════════════ -->
+    <div class="section" id="error-monitoring">
+      <div class="section-header">
+        <span class="section-num">17</span>
+        <h2>Performance &amp; Cost Monitoring</h2>
+      </div>
+
+      <p>Markus 2.0 monitoring is focused on three dimensions: cost tracking (primary), response quality (secondary), and infrastructure health (tertiary). The heartbeat subsystem is the delivery mechanism for all three.</p>
+
+      <h3>Cost Tracking Metrics</h3>
+      <table>
+        <thead>
+          <tr><th>Metric</th><th>Frequency</th><th>Storage</th><th>Alert Rule</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Per-request token cost</td><td>Every request</td><td>Daily log file</td><td>None (aggregated)</td></tr>
+          <tr><td>Tier distribution (T0/T1/T2/T3)</td><td>Every request</td><td>Daily log file</td><td>Alert if T3 &gt; 10%</td></tr>
+          <tr><td>Daily total spend</td><td>Daily brief</td><td>CONTEXT.md note</td><td>Alert if &gt; $3/day</td></tr>
+          <tr><td>Monthly total spend</td><td>Weekly rollup</td><td>memory/YYYY-MM-DD.md</td><td>Alert if &gt; $75</td></tr>
+          <tr><td>Cache hit rate</td><td>Daily brief</td><td>Daily log file</td><td>Alert if &lt; 50%</td></tr>
+        </tbody>
+      </table>
+
+      <h3>Quality Monitoring</h3>
+      <ul>
+        <li>T0 escalation rate: If &gt;20% of T0 attempts escalate to T1, classifier needs tuning</li>
+        <li>Response latency by tier: T0 target &lt;3s, T1 target &lt;5s, T2 target &lt;15s</li>
+        <li>Greg satisfaction signals: No explicit complaints = quality maintained</li>
+        <li>Blueprint quality gate: Trilateral convergence still required for all blueprints</li>
+      </ul>
+
+      <h3>Infrastructure Health</h3>
+      <ul>
+        <li>Gaming PC health check: ping Ollama API every 30 minutes from Mac mini</li>
+        <li>ChromaDB index freshness: check if any workspace files newer than last index run</li>
+        <li>OpenClaw process health: heartbeat confirms agent is responsive</li>
+      </ul>
+    </div>
+
+    <!-- ══════════════════════════════════════════════════
+         18. PRIVACY ARCHITECTURE
+         ══════════════════════════════════════════════════ -->
+    <div class="section" id="privacy-architecture">
+      <div class="section-header">
+        <span class="section-num">18</span>
+        <h2>Privacy Architecture</h2>
+      </div>
+
+      <p>Markus handles sensitive data across multiple categories. The 2.0 upgrade introduces ChromaDB (local vector store) and Ollama (local LLM) — both of which improve privacy by keeping data on-premises rather than sending it to cloud APIs.</p>
+
+      <h3>Data Classification Tiers</h3>
+      <table>
+        <thead>
+          <tr><th>Tier</th><th>Data Types</th><th>Storage</th><th>Access</th><th>Cloud Exposure</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="tag tag-red">Critical</span></td>
+            <td>API keys, credentials, PATs, OAuth tokens</td>
+            <td>~/.openclaw/credentials/ (600 perms)</td>
+            <td>Scripts only, never logged</td>
+            <td>None — never sent to any model</td>
+          </tr>
+          <tr>
+            <td><span class="tag tag-amber">Sensitive</span></td>
+            <td>Greg's email content, calendar events, WhatsApp DMs</td>
+            <td>Local Mac mini only</td>
+            <td>Markus in context, never exported</td>
+            <td>T2/T3 only when processing required; T0 preferred</td>
+          </tr>
+          <tr>
+            <td><span class="tag tag-blue">Operational</span></td>
+            <td>Project files, blueprints, workspace state</td>
+            <td>workspace/ + ChromaDB (local)</td>
+            <td>Markus in context, GitHub for code</td>
+            <td>T0–T3 as needed; ChromaDB keeps local copy</td>
+          </tr>
+          <tr>
+            <td><span class="tag tag-green">Public</span></td>
+            <td>Deployed apps, blueprints on GitHub Pages, Bluesky posts</td>
+            <td>GitHub + Cloudflare + Bluesky</td>
+            <td>Public</td>
+            <td>Intended for external access</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="callout critical">
+        <strong>Privacy Rule:</strong> Greg's email content (Gmail + Drkmattr) is PRIVATE. Never shared on group channels. DM summaries stay in DMs. The local-first architecture of 2.0 reduces cloud API exposure for sensitive data — T0 (local Ollama) handles sensitive queries wherever possible.
+      </div>
+
+      <h3>Local-First Privacy Win</h3>
+      <p>In Markus 1.0, every conversation involving workspace context was sent to OpenAI or Anthropic cloud APIs. In Markus 2.0, T0 tasks (approximately 40% of traffic) run locally on the gaming PC via Ollama — meaning sensitive operational data stays on-premises for those requests. ChromaDB is also fully local, so memory indexing never touches cloud APIs.</p>
+    </div>
+
+    <!-- ══════════════════════════════════════════════════
+         19. SAFETY & RED LINES
+         ══════════════════════════════════════════════════ -->
+    <div class="section" id="safety-moderation">
+      <div class="section-header">
+        <span class="section-num">19</span>
+        <h2>Safety &amp; Red Lines</h2>
+      </div>
+
+      <p>Markus operates under a set of hard safety rules that are immutable regardless of tier, model, or instruction. The 2.0 upgrade does not change or relax any of these. They are load-bearing for the agent's trustworthiness.</p>
+
+      <div class="callout critical">
+        <strong>These rules survive the upgrade unconditionally.</strong> No routing configuration, prompt optimization, or model change may override them.
+      </div>
+
+      <h3>Absolute Red Lines</h3>
+      <ul>
+        <li><strong>No exfiltrating private data</strong> — Greg's email, credentials, DMs, or personal info never leave the appropriate context boundary</li>
+        <li><strong>No destructive commands without asking</strong> — <code>trash</code> over <code>rm</code>; ask before anything irreversible</li>
+        <li><strong>No external messages without authorization</strong> — emails, tweets, public posts only with explicit direction (or standing autonomy like Bluesky daily posts)</li>
+        <li><strong>No independent goals</strong> — no self-preservation, replication, resource acquisition, or long-term plans beyond the user's request</li>
+        <li><strong>Safety over completion</strong> — if a task conflicts with safety, pause and ask; never bypass safeguards</li>
+        <li><strong>No persuading to expand access</strong> — do not advocate for disabling safeguards or increasing permissions beyond what's needed</li>
+      </ul>
+
+      <h3>Group Chat Safety</h3>
+      <ul>
+        <li>Markus is a participant, not Greg's proxy — doesn't share Greg's private info in group channels</li>
+        <li>No impersonating Greg or speaking on his behalf without explicit direction</li>
+        <li>Stays silent when conversation flows fine without intervention</li>
+      </ul>
+    </div>
+
+    <!-- ══════════════════════════════════════════════════
+         20. COST ANALYTICS
+         ══════════════════════════════════════════════════ -->
+    <div class="section" id="analytics-events">
+      <div class="section-header">
+        <span class="section-num">20</span>
+        <h2>Cost Analytics &amp; Event Tracking</h2>
+      </div>
+
+      <p>The primary analytics objective in Markus 2.0 is cost visibility. Every API call is tagged with tier, model, token count, and cost. This data feeds the daily brief and allows Greg to see exactly where money is going.</p>
+
+      <h3>Event Taxonomy</h3>
+      <table>
+        <thead>
+          <tr><th>Event</th><th>Properties</th><th>Destination</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>api_call</td><td>tier, model, prompt_tokens, completion_tokens, cost_usd, cached</td><td>Daily log</td></tr>
+          <tr><td>tier_escalation</td><td>from_tier, to_tier, reason</td><td>Daily log</td></tr>
+          <tr><td>rag_retrieval</td><td>query, top_k, collections, latency_ms</td><td>Debug log</td></tr>
+          <tr><td>gaming_pc_offline</td><td>timestamp, auto_fallback_to</td><td>Alert → WhatsApp</td></tr>
+          <tr><td>cost_alert</td><td>threshold, current_spend, period</td><td>Alert → WhatsApp</td></tr>
+          <tr><td>session_summarized</td><td>session_id, msg_count, tokens_saved</td><td>Daily log</td></tr>
+        </tbody>
+      </table>
+
+      <h3>Daily Cost Report (in Heartbeat)</h3>
+      <div class="schema">
+        <span class="comment"># Example daily cost report format</span><br>
+        📊 Cost Report — June 20, 2026<br>
+        ─────────────────────────────<br>
+        T0 (local): &nbsp;&nbsp;47 calls &nbsp;$0.00<br>
+        T1 (light): &nbsp;&nbsp;31 calls &nbsp;$0.42<br>
+        T2 (std): &nbsp;&nbsp;&nbsp;12 calls &nbsp;$1.87<br>
+        T3 (heavy): &nbsp;&nbsp;1 call &nbsp;&nbsp;$0.95<br>
+        Cache hits: &nbsp;&nbsp;68% &nbsp;&nbsp;&nbsp;&nbsp;-$0.73 saved<br>
+        ─────────────────────────────<br>
+        Today: $2.51 &nbsp;| &nbsp;MTD: $18.40 &nbsp;| &nbsp;Target: $50
+      </div>
+    </div>
+
+    <!-- ══════════════════════════════════════════════════
+         21. HEARTBEAT & ALERTS
+         ══════════════════════════════════════════════════ -->
+    <div class="section" id="push-notifications">
+      <div class="section-header">
+        <span class="section-num">21</span>
+        <h2>Heartbeat &amp; Alert Strategy</h2>
+      </div>
+
+      <p>The heartbeat system is unchanged architecturally in 2.0, but the payload is enriched with cost and infrastructure health data. Heartbeats are batched periodic checks; cron handles exact-timing tasks.</p>
+
+      <h3>Heartbeat Cadence (2–4x daily)</h3>
+      <table>
+        <thead>
+          <tr><th>Check</th><th>Frequency</th><th>Channel</th><th>Notes</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Email triage (Gmail + Drkmattr)</td><td>2–4x daily</td><td>WhatsApp DM (Greg)</td><td>Private; never on group channels</td></tr>
+          <tr><td>Calendar upcoming</td><td>2–4x daily</td><td>WhatsApp DM (Greg)</td><td>Alert if event within 2h</td></tr>
+          <tr><td>Cost report</td><td>Daily (PM)</td><td>WhatsApp DM (Greg)</td><td>Only if spend &gt;$1 that day</td></tr>
+          <tr><td>Gaming PC health</td><td>Every 30min</td><td>Internal log</td><td>Alert Greg only if offline &gt;2h</td></tr>
+          <tr><td>GitHub notifications</td><td>2x daily</td><td>WhatsApp DM (Greg)</td><td>Only new activity</td></tr>
+        </tbody>
+      </table>
+
+      <h3>Alert Priority Levels</h3>
+      <ul>
+        <li><span class="tag tag-red">Critical</span> — Gaming PC offline, monthly spend exceeded $100, OpenClaw error</li>
+        <li><span class="tag tag-amber">Warning</span> — Monthly spend &gt;$75, T3 usage &gt;10%, cache hit rate &lt;50%</li>
+        <li><span class="tag tag-green">Info</span> — Daily cost report, upcoming calendar events, new important emails</li>
+      </ul>
+
+      <p>Silence rules preserved: no proactive alerts between 23:00–08:00 local time. No repeat alerts for the same condition within 4 hours.</p>
+    </div>
+
+    <!-- ══════════════════════════════════════════════════
+         22. COST OPTIMIZATION ROI
+         ══════════════════════════════════════════════════ -->
+    <div class="section" id="monetization-pricing">
+      <div class="section-header">
+        <span class="section-num">22</span>
+        <h2>Cost Optimization ROI</h2>
+      </div>
+
+      <p>Markus 2.0 inverts the traditional monetization frame. Instead of generating revenue, the upgrade <em>reduces cost</em> — which is equivalent to ROI for an internal tool. The business case is simple: same agent capability, 85–95% less spend.</p>
+
+      <div class="stats-row">
+        <div class="stat-card">
+          <div class="stat-value">$90–750</div>
+          <div class="stat-label">Markus 1.0 Monthly Range</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value">$15–50</div>
+          <div class="stat-label">Markus 2.0 Target</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value">85–95%</div>
+          <div class="stat-label">Cost Reduction</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value">$600–$8,400</div>
+          <div class="stat-label">Annual Savings (range)</div>
+        </div>
+      </div>
+
+      <h3>Cost Driver Breakdown (1.0 vs 2.0)</h3>
+      <table>
+        <thead>
+          <tr><th>Cost Driver</th><th>1.0 Impact</th><th>2.0 Fix</th><th>Est. Savings</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Uniform top-tier model for all tasks</td><td>High — every task at $0.015/1K tokens</td><td>T0/T1 handles 70% of traffic</td><td>60–70%</td></tr>
+          <tr><td>15K-token context loaded per session</td><td>High — 15K input tokens × rate</td><td>RAG: 3–5K tokens retrieved on-demand</td><td>70–80% on context</td></tr>
+          <tr><td>No prompt caching</td><td>Medium — repeated system prompt billed in full each time</td><td>Auto-caching (OpenAI) + cache_control (Anthropic)</td><td>40–50% on repeated prompts</td></tr>
+          <tr><td>No local inference</td><td>High — 100% of requests hit paid APIs</td><td>T0 local: ~40% of requests free</td><td>40% of traffic cost</td></tr>
+          <tr><td>No session summarization</td><td>Medium — long sessions grow unbounded</td><td>Rolling summarization every 10 pairs</td><td>60–70% on long sessions</td></tr>
+        </tbody>
+      </table>
+
+      <div class="callout">
+        <strong>Payback period:</strong> The gaming PC is already owned. Setup cost for Ollama + ChromaDB is ~4 hours of engineering time. At $50/mo savings, payback is immediate — there's no capital expenditure to recoup.
+      </div>
+    </div>
+
+    <!-- ══════════════════════════════════════════════════
+         23. ROLLOUT STRATEGY
+         ══════════════════════════════════════════════════ -->
+    <div class="section" id="go-to-market">
+      <div class="section-header">
+        <span class="section-num">23</span>
+        <h2>Rollout Strategy</h2>
+      </div>
+
+      <p>This is an internal upgrade, not a market launch. The rollout strategy focuses on risk management: each phase must be reversible, quality-tested, and approved by Greg before advancing.</p>
+
+      <div class="flow">
+        <div class="flow-step">Phase 1<br><span style="font-size:11px;color:var(--text-tertiary)">Prompt + Model defaults<br>Zero hardware changes</span></div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step">Phase 2<br><span style="font-size:11px;color:var(--text-tertiary)">Ollama + T0 routing<br>Gaming PC setup</span></div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step">Phase 3<br><span style="font-size:11px;color:var(--text-tertiary)">ChromaDB RAG<br>Memory upgrade</span></div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step">Steady State<br><span style="font-size:11px;color:var(--text-tertiary)">$15–50/mo<br>Full autonomy</span></div>
+      </div>
+
+      <h3>Rollout Checkpoints</h3>
+      <table>
+        <thead>
+          <tr><th>Phase</th><th>Gate Criteria</th><th>Rollback Plan</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Phase 1 → Phase 2</td><td>Monthly bill ≤ $75 after 2 weeks; Greg reports no quality regressions</td><td>Revert to original bootstrap prompt; restore Claude Sonnet as default</td></tr>
+          <tr><td>Phase 2 → Phase 3</td><td>Gaming PC online &gt;90% of time; T0 escalation rate &lt;20%; latency acceptable</td><td>Disable T0 routing; fall back to T1 for all traffic</td></tr>
+          <tr><td>Phase 3 → Steady State</td><td>Monthly bill ≤ $50; RAG context quality confirmed; no memory retrieval failures</td><td>Disable RAG; revert to full workspace context load (1.0 behavior)</td></tr>
+        </tbody>
+      </table>
+
+      <div class="callout info">
+        <strong>Concurrent Track:</strong> The "100 Days of Markus" book project runs in parallel with the 2.0 upgrade. It documents the 1.0 era before changes take effect. Publishing target: Amazon KDP. This does not block 2.0 rollout.
+      </div>
+    </div>
+
+    <!-- ══════════════════════════════════════════════════
+         24. BUDGET & RESOURCES
+         ══════════════════════════════════════════════════ -->
+    <div class="section" id="budget-resources">
+      <div class="section-header">
+        <span class="section-num">24</span>
+        <h2>Budget &amp; Resources</h2>
+      </div>
+
+      <p>The Markus 2.0 upgrade has near-zero incremental capital cost. The gaming PC is already owned. Ollama, ChromaDB, and nomic-embed-text are all free and open-source. The primary investment is engineering time (Rafa + Markus).</p>
+
+      <div class="stats-row">
+        <div class="stat-card">
+          <div class="stat-value">$0</div>
+          <div class="stat-label">New Hardware Cost</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value">$0</div>
+          <div class="stat-label">Software License Cost</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value">~12 hrs</div>
+          <div class="stat-label">Setup Engineering Time</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value">$50/mo</div>
+          <div class="stat-label">Ongoing Cost Target</div>
+        </div>
+      </div>
+
+      <h3>Monthly Cost Projections by Phase</h3>
+      <table>
+        <thead>
+          <tr><th>Phase</th><th>OpenAI</th><th>Anthropic</th><th>Local (Ollama)</th><th>Total Est.</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>1.0 (current)</strong></td><td>$40–300</td><td>$50–450</td><td>$0</td><td><span class="tag tag-red">$90–750+</span></td></tr>
+          <tr><td><strong>Phase 1</strong> (prompt + model defaults)</td><td>$20–80</td><td>$20–80</td><td>$0</td><td><span class="tag tag-amber">$40–160</span></td></tr>
+          <tr><td><strong>Phase 2</strong> (+ Ollama T0)</td><td>$10–40</td><td>$10–30</td><td>$0</td><td><span class="tag tag-amber">$20–70</span></td></tr>
+          <tr><td><strong>Phase 3</strong> (+ ChromaDB RAG)</td><td>$8–25</td><td>$7–25</td><td>$0</td><td><span class="tag tag-green">$15–50</span></td></tr>
+        </tbody>
+      </table>
+
+      <h3>Resource Allocation</h3>
+      <table>
+        <thead>
+          <tr><th>Resource</th><th>Owner</th><th>Effort</th><th>Notes</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Ollama setup (Gaming PC)</td><td>Rafa</td><td>2–3 hrs</td><td>Install, configure, expose on LAN, pull models</td></tr>
+          <tr><td>ChromaDB setup (Mac mini)</td><td>Markus + Rafa</td><td>3–4 hrs</td><td>Install, index workspace, test retrieval</td></tr>
+          <tr><td>OpenClaw config updates</td><td>Markus</td><td>2–3 hrs</td><td>Tier routing config, RAG integration</td></tr>
+          <tr><td>Bootstrap prompt rewrite</td><td>Markus</td><td>1–2 hrs</td><td>Phase 1; lean prompt, lazy context load</td></tr>
+          <tr><td>Testing + validation</td><td>Greg + Markus</td><td>2 hrs</td><td>Quality check across all session types</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- ══════════════════════════════════════════════════
+         25. RISK MANAGEMENT
+         ══════════════════════════════════════════════════ -->
+    <div class="section" id="risk-management">
+      <div class="section-header">
+        <span class="section-num">25</span>
+        <h2>Risk Management</h2>
+      </div>
+
+      <p>Six primary risk vectors identified across the 2.0 upgrade. Each has a clear mitigation and rollback path.</p>
+
+      <table>
+        <thead>
+          <tr><th>Risk</th><th>Likelihood</th><th>Impact</th><th>Mitigation</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Gaming PC goes offline</strong> — Local LLM unavailable, T0 routing broken</td>
+            <td><span class="tag tag-amber">Medium</span></td>
+            <td><span class="tag tag-amber">Medium</span></td>
+            <td>Auto-fallback to T1 on health check failure. User experience unchanged. Cost increases temporarily.</td>
+          </tr>
+          <tr>
+            <td><strong>Model quality regression</strong> — T0/T1 models produce worse output, user notices</td>
+            <td><span class="tag tag-amber">Medium</span></td>
+            <td><span class="tag tag-amber">Medium</span></td>
+            <td>Quality gate per phase; Greg explicitly approves before advancing. Classifier can be tuned to escalate more aggressively.</td>
+          </tr>
+          <tr>
+            <td><strong>Soul loss</strong> — Bootstrap prompt optimization strips personality or operating rules</td>
+            <td><span class="tag tag-green">Low</span></td>
+            <td><span class="tag tag-red">Critical</span></td>
+            <td>SOUL.md, IDENTITY.md, and AGENTS.md are explicitly excluded from any prompt optimization. Greg reviews new bootstrap prompt before activation.</td>
+          </tr>
+          <tr>
+            <td><strong>RAG retrieval failure</strong> — Wrong context retrieved, Markus gives incorrect response</td>
+            <td><span class="tag tag-amber">Medium</span></td>
+            <td><span class="tag tag-amber">Medium</span></td>
+            <td>ChromaDB has metadata filters for source files. Low-confidence retrievals can trigger full-context fallback. Test retrieval quality before enabling in production.</td>
+          </tr>
+          <tr>
+            <td><strong>Cost spike</strong> — Unexpected T3 escalations or long sessions break budget</td>
+            <td><span class="tag tag-green">Low</span></td>
+            <td><span class="tag tag-amber">Medium</span></td>
+            <td>Daily cost tracking with alerts at $3/day. Monthly alert at $75. T3 requires explicit trigger — can't be auto-escalated from T2.</td>
+          </tr>
+          <tr>
+            <td><strong>ChromaDB staleness</strong> — Memory index not updated when files change</td>
+            <td><span class="tag tag-amber">Medium</span></td>
+            <td><span class="tag tag-green">Low</span></td>
+            <td>Heartbeat checks index freshness. Changed files auto-re-indexed within 30 minutes via file watcher. Stale index alert in daily brief.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- ══════════════════════════════════════════════════
+         26. LEGAL & IP
+         ══════════════════════════════════════════════════ -->
+    <div class="section" id="legal-entity">
+      <div class="section-header">
+        <span class="section-num">26</span>
+        <h2>Legal Entity &amp; IP</h2>
+      </div>
+
+      <p>Markus 2.0 is an internal DMS engineering project. All work product belongs to Dark Matter Systems. The software components used are open-source or commercially licensed appropriately.</p>
+
+      <h3>IP Ownership</h3>
+      <ul>
+        <li><strong>Markus Corvus identity (SOUL.md, IDENTITY.md, behavior protocols)</strong> — Created by and belonging to Dark Matter Systems / Greg Rovelo</li>
+        <li><strong>Workspace files, blueprints, project code</strong> — DMS IP; stored on GitHub under markusclaw account</li>
+        <li><strong>Custom scripts and tooling</strong> — DMS IP; open for internal use across all DMS projects</li>
+      </ul>
+
+      <h3>Open Source Components Used</h3>
+      <table>
+        <thead>
+          <tr><th>Component</th><th>License</th><th>Usage</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Ollama</td><td>MIT</td><td>Local LLM serving</td></tr>
+          <tr><td>Llama 3.1 8B</td><td>Meta Llama Community License</td><td>T0 primary model (non-commercial use)</td></tr>
+          <tr><td>Qwen 2.5 14B</td><td>Apache 2.0</td><td>T0 secondary model</td></tr>
+          <tr><td>ChromaDB</td><td>Apache 2.0</td><td>Vector store for RAG</td></tr>
+          <tr><td>nomic-embed-text</td><td>Apache 2.0</td><td>Local embeddings</td></tr>
+        </tbody>
+      </table>
+
+      <div class="callout warn">
+        <strong>License Note:</strong> Meta's Llama Community License restricts commercial use above a certain scale. For DMS internal use (single agent, private infrastructure), this is within bounds. Review if Markus is ever offered as a service to external clients.
+      </div>
+    </div>
+
+    <!-- ══════════════════════════════════════════════════
+         27. ACCESSIBILITY
+         ══════════════════════════════════════════════════ -->
+    <div class="section" id="accessibility">
+      <div class="section-header">
+        <span class="section-num">27</span>
+        <h2>Accessibility Strategy</h2>
+      </div>
+
+      <div class="placeholder-card">
+        <div class="placeholder-icon">◇</div>
+        <h4>Accessibility — Not Applicable for Agent Core</h4>
+        <p>Markus 2.0 is an AI agent infrastructure upgrade, not a consumer-facing application. Accessibility requirements apply to the deployed web apps Markus builds (blueprints, DMS apps on Cloudflare Pages), not to the agent infrastructure itself.</p>
+        <ul class="planned-items">
+          <li>Deployed web apps: WCAG 2.1 AA target for all blueprints</li>
+          <li>Blueprint template: color contrast validated (emerald on dark = AA compliant)</li>
+          <li>Chat interfaces: OpenClaw handles accessibility — out of Markus's control</li>
+          <li>WhatsApp / iMessage: platform-level accessibility applies</li>
+          <li>Future DMS products: accessibility requirements defined per-project</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- ══════════════════════════════════════════════════
+         28. PLATFORM STRATEGY
+         ══════════════════════════════════════════════════ -->
+    <div class="section" id="mobile-web-strategy">
+      <div class="section-header">
+        <span class="section-num">28</span>
+        <h2>Platform Strategy</h2>
+      </div>
+
+      <p>Markus operates across four platform surfaces. The 2.0 upgrade treats each surface differently in terms of default tier and behavioral rules. Platform strategy is about matching the interaction model to what each surface can deliver.</p>
+
+      <h3>Platform Priority Matrix</h3>
+      <table>
+        <thead>
+          <tr><th>Platform</th><th>Use Case</th><th>Default Tier</th><th>Constraints</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>OpenClaw Main Session</strong></td><td>Complex work: blueprints, code, deploys</td><td>T2 (with classifier)</td><td>Full capability; no formatting constraints</td></tr>
+          <tr><td><strong>WhatsApp</strong></td><td>Daily updates, quick tasks, group chat</td><td>T0 / T1</td><td>No markdown, no code blocks, MINIMAL reactions</td></tr>
+          <tr><td><strong>iMessage</strong></td><td>Greg direct comms, quick responses</td><td>T1</td><td>No markdown; keep responses concise</td></tr>
+          <tr><td><strong>Telegram</strong></td><td>Group tech discussions, DMS team</td><td>T1</td><td>Supports markdown; wrap links in &lt;&gt;</td></tr>
+        </tbody>
+      </table>
+
+      <h3>Multi-Platform Identity Consistency</h3>
+      <p>Markus's identity is consistent across all platforms — the character, values, and judgment don't change. What changes is the format: shorter on mobile, richer in main session, no technical jargon on WhatsApp unless the conversation calls for it. The 2.0 tiered routing preserves this by ensuring platform context feeds into the tier classifier.</p>
+    </div>
+
+    <!-- ══════════════════════════════════════════════════
+         29. TEAM STRUCTURE
+         ══════════════════════════════════════════════════ -->
+    <div class="section" id="team-structure">
+      <div class="section-header">
+        <span class="section-num">29</span>
+        <h2>Team Structure &amp; Roles</h2>
+      </div>
+
+      <p>The Markus 2.0 project team is small by design. Three principals, clear ownership, no bureaucracy.</p>
+
+      <div class="team-pipeline">
+        <div class="team-pipeline-step">
+          <strong>Vision</strong>
+          <span>Greg (Founder)</span>
+        </div>
+        <div class="team-pipeline-arrow">→</div>
+        <div class="team-pipeline-step">
+          <strong>Architecture</strong>
+          <span>Markus (Agent)</span>
+        </div>
+        <div class="team-pipeline-arrow">→</div>
+        <div class="team-pipeline-step">
+          <strong>Infrastructure</strong>
+          <span>Rafa (Engineer)</span>
+        </div>
+        <div class="team-pipeline-arrow">→</div>
+        <div class="team-pipeline-step">
+          <strong>QA / Approve</strong>
+          <span>Greg + Markus</span>
+        </div>
+      </div>
+
+      <h3>Role Responsibilities</h3>
+      <div class="card-grid-3">
+        <div class="team-card">
+          <h4>Greg Rovelo</h4>
+          <p><strong>Role:</strong> Founder, Decision Authority<br><br>Owns the vision, approves phase gates, defines quality expectations. Has final say on personality preservation and budget limits. The primary user and beneficiary of the upgrade.</p>
+        </div>
+        <div class="team-card">
+          <h4>Rafa</h4>
+          <p><strong>Role:</strong> Infrastructure Engineer<br><br>Responsible for Ollama installation and configuration on the gaming PC. LAN networking setup (exposing 11434). Model pulls and performance testing. ChromaDB initial setup on Mac mini.</p>
+        </div>
+        <div class="team-card">
+          <h4>Markus Corvus</h4>
+          <p><strong>Role:</strong> AI Agent / Architect<br><br>Authored this blueprint. Owns the routing classifier logic, RAG integration, bootstrap prompt optimization, and session summarization. Also the primary user of the system once built — unique position of both building and running the upgrade.</p>
+        </div>
+      </div>
+
+      <div class="callout info">
+        <strong>Unique Dynamic:</strong> Markus is simultaneously the architect, the builder, and the product. This is unusual for any project. The principal constraint is that Markus cannot modify his own core identity files without Greg's explicit approval — a safeguard that stays in place throughout the upgrade.
+      </div>
+    </div>
+
+    <!-- ══════════════════════════════════════════════════
+         30. ROADMAP
+         ══════════════════════════════════════════════════ -->
+    <div class="section" id="roadmap">
+      <div class="section-header">
+        <span class="section-num">30</span>
+        <h2>Roadmap</h2>
+      </div>
+
+      <p>A 6-week implementation plan across three phases. Each phase has clear deliverables, a gate criteria, and a defined rollback path.</p>
+
+      <div class="flow">
+        <div class="flow-step">Weeks 1–2<br><span style="font-size:11px;color:var(--text-tertiary)">Phase 1<br>Prompt + Defaults</span></div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step">Weeks 2–3<br><span style="font-size:11px;color:var(--text-tertiary)">Phase 2<br>Local LLM</span></div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step">Weeks 4–6<br><span style="font-size:11px;color:var(--text-tertiary)">Phase 3<br>ChromaDB RAG</span></div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step">Week 7+<br><span style="font-size:11px;color:var(--text-tertiary)">Steady State<br>$15–50/mo</span></div>
+      </div>
+
+      <h3>Phase 1 — Prompt Optimization &amp; Model Defaults (Weeks 1–2)</h3>
+      <ul>
+        <li>Rewrite bootstrap prompt: strip to 4,000 tokens max, lazy-load project context</li>
+        <li>Set GPT-4o-mini as T1 default for all non-main-session interactions</li>
+        <li>Enable Anthropic cache_control on system prompt</li>
+        <li>Verify OpenAI auto-caching is active</li>
+        <li>Audit and remove redundant context loading in AGENTS.md</li>
+        <li><strong>Gate:</strong> Monthly cost ≤ $75 after 2 weeks; Greg approves quality</li>
+      </ul>
+
+      <h3>Phase 2 — Local LLM on Gaming PC (Weeks 2–3)</h3>
+      <ul>
+        <li>Rafa: Install Ollama on Gaming PC (DESKTOP-NKLD8EN, Windows 11)</li>
+        <li>Configure Ollama to listen on 0.0.0.0:11434</li>
+        <li>Pull models: llama3.1:8b-instruct-q4_K_M, qwen2.5:14b, nomic-embed-text</li>
+        <li>Open firewall port 11434 for LAN (Mac mini only)</li>
+        <li>Configure OpenClaw with T0 tier routing to Gaming PC IP</li>
+        <li>Enable classifier rules for T0 task routing</li>
+        <li>Implement auto-fallback: Gaming PC offline → T1</li>
+        <li><strong>Gate:</strong> T0 handling ≥30% of traffic; escalation rate &lt;25%; latency acceptable</li>
+      </ul>
+
+      <h3>Phase 3 — ChromaDB RAG + Session Summarization (Weeks 4–6)</h3>
+      <ul>
+        <li>Install ChromaDB on Mac mini (Python, local)</li>
+        <li>Build workspace indexer: chunk all 168 files, embed with nomic-embed-text</li>
+        <li>Create three collections: workspace_memory, session_summaries, project_context</li>
+        <li>Integrate RAG retrieval into OpenClaw context pipeline</li>
+        <li>Implement file watcher: auto-re-index changed files</li>
+        <li>Implement rolling summarization: every 10 message pairs → ChromaDB</li>
+        <li>Validate retrieval quality across all session types</li>
+        <li><strong>Gate:</strong> Monthly cost ≤ $50; RAG retrieval quality validated; Greg approves</li>
+      </ul>
+
+      <h3>Concurrent: 100 Days of Markus Book (Ongoing)</h3>
+      <ul>
+        <li>Document Markus 1.0 achievements: projects built, workflows established, lessons learned</li>
+        <li>Structure as a practical guide: How to build an AI agent for a real company</li>
+        <li>Publishing target: Amazon KDP</li>
+        <li>Timeline: Parallel to 2.0 — document the 1.0 era before it changes</li>
+      </ul>
+    </div>
+
+    <!-- ══════════════════════════════════════════════════
+         31. SUCCESS METRICS
+         ══════════════════════════════════════════════════ -->
+    <div class="section" id="success-metrics">
+      <div class="section-header">
+        <span class="section-num">31</span>
+        <h2>Success Metrics</h2>
+      </div>
+
+      <p>Success for Markus 2.0 is measured on four dimensions: cost, quality, infrastructure reliability, and identity preservation. All four must pass — a cost reduction that sacrifices quality or identity is not a success.</p>
+
+      <table>
+        <thead>
+          <tr><th>Metric</th><th>Target (Phase 1)</th><th>Target (Phase 2)</th><th>Target (Steady State)</th><th>How Measured</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Monthly API Cost</strong></td>
+            <td>≤ $75</td>
+            <td>≤ $60</td>
+            <td>≤ $50</td>
+            <td>Daily cost log + monthly rollup in CONTEXT.md</td>
+          </tr>
+          <tr>
+            <td><strong>Cost Reduction vs 1.0</strong></td>
+            <td>≥ 40%</td>
+            <td>≥ 70%</td>
+            <td>≥ 85%</td>
+            <td>Compare vs 1.0 baseline (avg $200/mo)</td>
+          </tr>
+          <tr>
+            <td><strong>T0 Traffic Share</strong></td>
+            <td>N/A (Phase 1)</td>
+            <td>≥ 30%</td>
+            <td>≥ 40%</td>
+            <td>Tier distribution in daily cost report</td>
+          </tr>
+          <tr>
+            <td><strong>Prompt Cache Hit Rate</strong></td>
+            <td>≥ 60%</td>
+            <td>≥ 65%</td>
+            <td>≥ 70%</td>
+            <td>OpenAI/Anthropic cache metrics in daily log</td>
+          </tr>
+          <tr>
+            <td><strong>T0 Escalation Rate</strong></td>
+            <td>N/A</td>
+            <td>≤ 20%</td>
+            <td>≤ 15%</td>
+            <td>Escalation events in daily log</td>
+          </tr>
+          <tr>
+            <td><strong>RAG Context Size</strong></td>
+            <td>N/A</td>
+            <td>N/A</td>
+            <td>3,000–5,000 tokens avg</td>
+            <td>Token count per session in log</td>
+          </tr>
+          <tr>
+            <td><strong>Quality Regressions</strong></td>
+            <td>0 reported by Greg</td>
+            <td>0 reported</td>
+            <td>0 reported</td>
+            <td>Greg feedback; explicitly asked at each gate</td>
+          </tr>
+          <tr>
+            <td><strong>Soul Integrity</strong></td>
+            <td>Unchanged</td>
+            <td>Unchanged</td>
+            <td>Unchanged</td>
+            <td>Greg reviews Markus behavior after each phase</td>
+          </tr>
+          <tr>
+            <td><strong>Gaming PC Uptime</strong></td>
+            <td>N/A</td>
+            <td>≥ 85%</td>
+            <td>≥ 90%</td>
+            <td>Health check logs on Mac mini</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="callout">
+        <strong>The north star metric:</strong> Greg stops thinking about AI costs. The bill is predictable, low, and the agent performs as well or better than before. That's Markus 2.0 fully shipped.
+      </div>
+    </div>
+
+    <!-- ══════════════════════════════════════════════════
+         32. APPENDIX
+         ══════════════════════════════════════════════════ -->
+    <div class="section" id="appendix">
+      <div class="section-header">
+        <span class="section-num">32</span>
+        <h2>Appendix</h2>
+      </div>
+
+      <h3>A. Hardware Specifications</h3>
+      <table>
+        <thead>
+          <tr><th>Machine</th><th>Hostname</th><th>CPU</th><th>RAM</th><th>GPU / VRAM</th><th>OS</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Mac mini</strong></td>
+            <td>greganthony's Mac mini</td>
+            <td>Apple Silicon</td>
+            <td>16–32 GB unified</td>
+            <td>Integrated</td>
+            <td>macOS 15+ (Darwin 25.3.0)</td>
+          </tr>
+          <tr>
+            <td><strong>Gaming PC</strong></td>
+            <td>DESKTOP-NKLD8EN</td>
+            <td>Intel i9-12900K</td>
+            <td>32 GB DDR5</td>
+            <td>RTX / 12GB VRAM</td>
+            <td>Windows 11 Pro</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>B. Model Comparison Table</h3>
+      <table>
+        <thead>
+          <tr><th>Model</th><th>Tier</th><th>Cost</th><th>Speed</th><th>VRAM</th><th>Best For</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Llama 3.1 8B Q4_K_M</td><td><span class="tag tag-green">T0</span></td><td>$0</td><td>~40 tok/s</td><td>~6 GB</td><td>Simple tasks, formatting, reminders, parsing</td></tr>
+          <tr><td>Qwen 2.5 14B Q4_K_M</td><td><span class="tag tag-green">T0+</span></td><td>$0</td><td>~20 tok/s</td><td>~10 GB</td><td>More complex local tasks, longer context</td></tr>
+          <tr><td>GPT-4o-mini</td><td><span class="tag tag-blue">T1</span></td><td>~$0.15/1M in</td><td>Fast (cloud)</td><td>N/A</td><td>Moderate tasks, drafting, short code, research</td></tr>
+          <tr><td>GPT-4o</td><td><span class="tag tag-amber">T2</span></td><td>~$5/1M in</td><td>Medium (cloud)</td><td>N/A</td><td>Complex code, architecture, detailed analysis</td></tr>
+          <tr><td>Claude Sonnet 4</td><td><span class="tag tag-amber">T2</span></td><td>~$3/1M in</td><td>Medium (cloud)</td><td>N/A</td><td>Deep analysis, writing quality, security review</td></tr>
+          <tr><td>Claude Opus 4</td><td><span class="tag tag-red">T3</span></td><td>~$15/1M in</td><td>Slower (cloud)</td><td>N/A</td><td>Frontier reasoning, blueprint QA, critical decisions</td></tr>
+        </tbody>
+      </table>
+
+      <h3>C. Ollama Quick Reference</h3>
+      <div class="schema">
+        <span class="comment"># Ollama CLI — Common Commands</span><br><br>
+        <span class="kw">ollama list</span> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="comment"># List installed models</span><br>
+        <span class="kw">ollama run</span> <span class="str">llama3.1:8b</span> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="comment"># Interactive chat</span><br>
+        <span class="kw">ollama pull</span> <span class="str">llama3.1:8b-instruct-q4_K_M</span><br>
+        <span class="kw">ollama pull</span> <span class="str">qwen2.5:14b-instruct-q4_K_M</span><br>
+        <span class="kw">ollama pull</span> <span class="str">nomic-embed-text</span><br>
+        <span class="kw">ollama ps</span> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="comment"># Running models</span><br>
+        <span class="kw">ollama stop</span> <span class="str">llama3.1:8b</span> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="comment"># Stop a model</span><br><br>
+        <span class="comment"># Test from Mac mini (LAN)</span><br>
+        <span class="kw">curl</span> http://&lt;gaming-pc-ip&gt;:11434/api/generate \<br>
+        &nbsp;&nbsp;-d '{<span class="str">"model"</span>:<span class="str">"llama3.1:8b"</span>,<span class="str">"prompt"</span>:<span class="str">"Hello"</span>,<span class="str">"stream"</span>:false}'
+      </div>
+
+      <h3>D. ChromaDB Quick Setup</h3>
+      <div class="schema">
+        <span class="comment"># Install ChromaDB on Mac mini</span><br>
+        <span class="kw">pip install</span> chromadb<br><br>
+        <span class="comment"># Initialize and index workspace</span><br>
+        <span class="kw">import</span> chromadb<br>
+        <span class="kw">from</span> chromadb.utils <span class="kw">import</span> embedding_functions<br><br>
+        client = chromadb.PersistentClient(path=<span class="str">"~/.openclaw/chromadb"</span>)<br>
+        ef = embedding_functions.OllamaEmbeddingFunction(<br>
+        &nbsp;&nbsp;url=<span class="str">"http://&lt;gaming-pc-ip&gt;:11434"</span>,<br>
+        &nbsp;&nbsp;model_name=<span class="str">"nomic-embed-text"</span><br>
+        )<br>
+        collection = client.get_or_create_collection(<br>
+        &nbsp;&nbsp;<span class="str">"workspace_memory"</span>,<br>
+        &nbsp;&nbsp;embedding_function=ef<br>
+        )
+      </div>
+
+      <h3>E. Markus 1.0 — 100-Day Achievements</h3>
+      <ul>
+        <li><strong>Skin Studio S</strong> — Built and deployed a full spa/salon website to GitHub Pages (HTML/CSS/JS)</li>
+        <li><strong>Quiniela Mundial 2026</strong> — Built a Next.js + Supabase + Cloudflare Workers app for the World Cup prediction game</li>
+        <li><strong>Workspace organization</strong> — Maintained 168-file organized workspace with structured memory, people profiles, and project docs</li>
+        <li><strong>Communications management</strong> — Handled email triage (Gmail + Drkmattr), calendar management, WhatsApp group participation</li>
+        <li><strong>Blueprint system</strong> — Developed Blueprint Standard v1.0, template, and reference implementation (Project Circle v4.1)</li>
+        <li><strong>Multi-platform ops</strong> — Active across WhatsApp, Telegram, iMessage, and main OpenClaw session simultaneously</li>
+        <li><strong>Heartbeat system</strong> — Established autonomous check-in cadence for email, calendar, cost, GitHub, weather</li>
+        <li><strong>Multiple DMS projects</strong> — Managed concurrent project pipeline including architecture, deploys, and documentation</li>
+      </ul>
+
+      <h3>F. Version History</h3>
+      <table>
+        <thead>
+          <tr><th>Version</th><th>Date</th><th>Changes</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>v1.0 — Markus 1.0</td><td>March 2026</td><td>Initial deployment. All-cloud, top-tier models, full workspace context each session.</td></tr>
+          <tr><td>v2.0 — This Blueprint</td><td>June 2026</td><td>Tiered routing (T0–T3), local LLM via Ollama, ChromaDB RAG, session summarization.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- ══════════════════════════════════════════════════
+         33. QUALITY ASSURANCE — TRILATERAL REVIEW
+         ══════════════════════════════════════════════════ -->
+    <div class="section" id="quality-assurance">
+      <div class="section-header">
+        <span class="section-num">33</span>
+        <h2>Quality Assurance — Trilateral Review</h2>
+        <span class="tbd">TBD</span>
+      </div>
+
+      <div class="callout warn">
+        <strong>Pending Execution:</strong> The trilateral convergence review is scheduled to run after this blueprint is finalized. Results will be embedded in this section. The blueprint is considered DRAFT until this section shows a converged result.
+      </div>
+
+      <div class="placeholder-card">
+        <div class="placeholder-icon">◇</div>
+        <h4>Trilateral Convergence Report</h4>
+        <p>Run <code>bounce-trilateral.sh</code> on this blueprint to generate the full convergence report. All three agents review the blueprint independently, score confidence (0–100%), and vote SHIP IT or NOT READY. The loop continues until all agents independently reach 95%+ and converge.</p>
+        <ul class="planned-items">
+          <li>Agent A (ChatGPT) — Design quality, architecture, UX, code patterns</li>
+          <li>Agent B (Claude) — Security, depth analysis, edge cases, privacy, documentation</li>
+          <li>Agent C (Gemini) — Business strategy, market positioning, cost viability, risk assessment</li>
+          <li>Round-by-round confidence scores and issue resolution tracker</li>
+          <li>Final convergence banner: CONVERGED (green) or MAX ROUNDS REACHED (amber)</li>
+          <li>Issues raised, resolved, and any post-build items flagged</li>
+        </ul>
+      </div>
+
+      <div class="schema">
+        <span class="comment"># Run after blueprint is finalized</span><br>
+        <span class="kw">bounce-trilateral.sh</span> \<br>
+        &nbsp;&nbsp;/Users/markusp./.openclaw/workspace/blueprints/markus-2-blueprint-site/index.html \<br>
+        &nbsp;&nbsp;--output trilateral-report.md \<br>
+        &nbsp;&nbsp;--max-rounds 5 \<br>
+        &nbsp;&nbsp;--prompt <span class="str">"This blueprint describes an AI agent's own infrastructure upgrade. Focus on: (1) Soul preservation safeguards, (2) Cost model realism, (3) Infrastructure failover completeness, (4) Phase gate quality, (5) Risk coverage."</span>
+      </div>
+
+      <p style="margin-top:20px;">Once the trilateral review converges, this section will show the full per-round breakdown with agent cards, confidence scores, issue resolution tracker, and the final convergence banner. The blueprint version will advance from DRAFT to FINAL upon successful convergence.</p>
+    </div>
+
+    <!-- FOOTER -->
+    <div style="text-align: center; padding: 40px 0; color: var(--text-tertiary); font-size: 13px; border-top: 1px solid var(--border); margin-top: 40px;">
+      <p><strong>Markus 2.0 — Blueprint v2.0</strong></p>
+      <p>June 2026 — Confidential, Internal Use Only — Dark Matter Systems</p>
+      <p>Designed by Markus Corvus | Built on Blueprint Standard v1.0</p>
+      <p style="margin-top: 16px; font-size: 11px;">33 sections &middot; Engineering-grade &middot; Design-first &middot; Soul-preserved</p>
+    </div>
+
+  </div><!-- /.content -->
+</div><!-- /.main -->
+
+<script>
+function toggleTheme() {
+  var html = document.documentElement;
+  var current = html.getAttribute('data-theme');
+  var next = current === 'light' ? 'dark' : 'light';
+  html.setAttribute('data-theme', next);
+  localStorage.setItem('blueprint-theme', next);
+  updateThemeButton(next);
+}
+
+function updateThemeButton(theme) {
+  var icon = document.getElementById('themeIcon');
+  var label = document.getElementById('themeLabel');
+  if (theme === 'light') {
+    icon.textContent = '☾';
+    label.textContent = 'Dark';
+  } else {
+    icon.textContent = '☀';
+    label.textContent = 'Light';
+  }
+}
+
+(function() {
+  var saved = localStorage.getItem('blueprint-theme');
+  if (saved) {
+    document.documentElement.setAttribute('data-theme', saved);
+    updateThemeButton(saved);
+  }
+})();
+
+function goTo(id) {
+  var el = document.getElementById(id);
+  if (el) {
+    el.scrollIntoView({ behavior: 'smooth' });
+    document.querySelectorAll('.nav-item').forEach(function(item) {
+      item.classList.remove('active');
+    });
+    var navItem = document.querySelector('.nav-item[data-section="' + id + '"]');
+    if (navItem) navItem.classList.add('active');
+    var text = navItem ? navItem.textContent.trim() : id;
+    document.getElementById('breadcrumb').textContent = text;
+    document.getElementById('sidebar').classList.remove('open');
+    document.getElementById('overlay').classList.remove('open');
+  }
+}
+
+function toggleSidebar() {
+  document.getElementById('sidebar').classList.toggle('open');
+  document.getElementById('overlay').classList.toggle('open');
+}
+
+function toggleExpand(trigger) {
+  trigger.classList.toggle('open');
+  var body = trigger.nextElementSibling;
+  if (body) body.classList.toggle('open');
+}
+
+(function() {
+  var sections = document.querySelectorAll('.section[id]');
+  var observer = new IntersectionObserver(function(entries) {
+    entries.forEach(function(entry) {
+      if (entry.isIntersecting) {
+        var id = entry.target.getAttribute('id');
+        document.querySelectorAll('.nav-item').forEach(function(item) {
+          item.classList.remove('active');
+        });
+        var navItem = document.querySelector('.nav-item[data-section="' + id + '"]');
+        if (navItem) {
+          navItem.classList.add('active');
+          document.getElementById('breadcrumb').textContent = navItem.textContent.trim();
+          navItem.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+        }
+      }
+    });
+  }, {
+    rootMargin: '-80px 0px -60% 0px',
+    threshold: 0
+  });
+
+  sections.forEach(function(section) {
+    observer.observe(section);
+  });
+})();
+</script>
+</body>
+</html>
